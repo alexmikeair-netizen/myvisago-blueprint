@@ -81,6 +81,21 @@ details.mas{border:1px solid var(--grafito);border-radius:12px;padding:10px 14px
 details.mas summary{cursor:pointer;font-weight:600;font-size:14px}
 ul.lista{font-size:13.5px;color:#d0d0d0;padding-left:20px;margin:6px 0 12px}
 ul.lista li{margin:0 0 5px}
+.cod{font-family:ui-monospace,Consolas,monospace;font-size:11px;font-weight:600;background:rgba(0,196,186,.12);color:var(--turq);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.camino{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0 8px}
+.camino span{font-size:11.5px;border:1px solid #333;border-radius:6px;padding:1px 6px;color:#ddd;background:#111}
+.camino span.lp{color:var(--turq);border-color:rgba(0,196,186,.55)}
+.camino span.f{color:var(--nar);border-color:rgba(255,166,77,.55)}
+.camino span.w{color:#06201e;background:var(--turq);border-color:var(--turq);font-weight:600}
+.camino i{color:#666;font-style:normal;font-size:11px}
+.dia{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:rgba(120,170,255,.15);color:var(--azul);white-space:nowrap}
+.scroll{overflow-x:auto;margin:0 0 14px}
+.mx{font-size:12.5px;min-width:760px;margin:0}
+.mx td.m{text-align:center;color:var(--turq);font-weight:700;white-space:nowrap;font-size:16px;line-height:1}
+.mx td.m.fn{color:var(--nar);font-size:11.5px}
+.mx th.g{text-align:center;border-bottom:1px solid var(--turq);color:var(--azul)}
+.mx th.r{text-align:center}
+.mx tr.et td{background:#111;color:var(--blanco);font-weight:600;font-size:12.5px}
 footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var(--grafito);padding-top:16px}
 @media(max-width:640px){.paso{grid-template-columns:1fr;gap:6px}table{font-size:12px}th,td{padding:6px 5px}.wrap{padding:28px 12px 60px}}
 </style>
@@ -96,7 +111,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <div class="aviso"><strong>Estado al 28 de noviembre de 2026:</strong> las etapas 1 a 6 están construidas, publicadas y probadas con el contacto de prueba en los <strong>7 recorridos</strong>. Ya se cerraron la prueba de pago real con Mercado Pago, los datos bancarios reales, los asesores por sucursal en el Reporte, los usuarios y permisos por sucursal y el respaldo que clasifica a quien el bot no alcanzó a calificar. Falta: las líneas mexicanas y el triaje nuevo del agente de voz, la auditoría final de punta a punta, conectar Google Calendar y Meet, y encender el bot en Facebook, Instagram y TikTok.</div>
 
 <nav class="ind">
-<a href="#casos">Casos</a><a href="#recorrido">Recorrido</a><a href="#bucles">Bucles</a><a href="#recorridos">7 recorridos</a><a href="#prueba">Prueba final</a><a href="#flujos">Flujos</a><a href="#plantillas">Plantillas</a><a href="#reporte">Reporte</a><a href="#fragmentos">Respuestas guardadas</a><a href="#pagos">Pagos</a><a href="#datos">Campos y etiquetas</a><a href="#voz">Agente de voz</a><a href="#expert">Expert y en línea</a><a href="#reglas">Reglas</a><a href="#pendientes">Pendientes</a><a href="#capacitacion">Capacitación</a>
+<a href="#casos">Casos</a><a href="#recorrido">Recorrido</a><a href="#bucles">Bucles</a><a href="#recorridos">7 recorridos</a><a href="#prueba">Auditoría final</a><a href="#flujos">Flujos</a><a href="#plantillas">Plantillas</a><a href="#reporte">Reporte</a><a href="#fragmentos">Respuestas guardadas</a><a href="#pagos">Pagos</a><a href="#datos">Campos y etiquetas</a><a href="#voz">Agente de voz</a><a href="#expert">Expert y en línea</a><a href="#reglas">Reglas</a><a href="#pendientes">Pendientes</a><a href="#capacitacion">Capacitación</a>
 </nav>
 
 <div class="kpis">
@@ -189,7 +204,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 
 <!-- ============ BUCLES ============ -->
 <h2 class="sec" id="bucles">Los bucles: dónde regresa cada persona</h2>
-<p class="secsub">Todo bucle es una <b>cita nueva</b> y regresa a la <b>etapa 3</b>: el bot aparta otra vez y llega la confirmación de nuevo, ya sin guía. A la izquierda, los regresos; a la derecha, las salidas.</p>
+<p class="secsub">Todo bucle es una <b>cita nueva</b> y regresa a la <b>etapa 3</b>: el bot aparta otra vez y llega la confirmación de nuevo, ya sin guía. A la izquierda, los regresos; a la derecha, las salidas. Las ramas llevan código: <span class="cod">S</span> salidas tempranas (etapa 3), <span class="cod">A</span> confirmación (etapa 5), <span class="cod">B</span> llegada (etapa 8) y <span class="cod">C</span> resultado de la consultoría (etapa 9). En <a href="#recorridos" style="color:var(--turq)">Los 7 recorridos</a> se ve qué recorrido pasa por cada rama y cada bucle.</p>
 <div class="svgbox">
 <svg viewBox="0 0 940 1150" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat,Arial,sans-serif">
 <defs>
@@ -210,6 +225,9 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 </g>
 <g fill="#9E9E9E" font-size="11.5" text-anchor="middle">
 <text x="480" y="82">VG·01 · comentarios</text><text x="480" y="194">Bot · VG·34 · VG·39</text><text x="480" y="306">VG·41 · 42 · 26 · 00 · 03 · 02</text><text x="480" y="418">VG·04 · VG·30</text><text x="480" y="530">VG·06 · VG·30 · R06</text><text x="480" y="642">VG·08 · R06</text><text x="480" y="754">VG·08 · R06</text><text x="480" y="866">VG·09 · VG·10 · R10</text><text x="480" y="978">VG·12 · 13 · 14 · R13</text><text x="480" y="1090">VG·11A/B/C · 28 · 29 · 38</text>
+</g>
+<g fill="#00C4BA" font-size="10.5" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">
+<text x="622" y="268">S1 · S2</text><text x="622" y="492">A1 · A2 · A3 · A4</text><text x="622" y="828">B1 · B2</text><text x="622" y="940">C1 a C6</text>
 </g>
 <!-- regresos a la etapa 3 -->
 <g stroke="#00C4BA" stroke-width="2" fill="none">
@@ -245,17 +263,17 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 </svg>
 </div>
 <table>
-<tr><th>Salida</th><th>Dónde</th><th>Botón o acción</th><th>Qué hace el sistema</th><th>Regresa a</th></tr>
-<tr><td>Cambio de horario</td><td>Etapas 5, 6, 7</td><td>«Necesito cambiarla» (botón o llamada)</td><td>Cancela, suma un cambio, tarjeta a Calificado, <code>vg_cambio_horario</code></td><td class="loop">Etapa 3 con «Elegir nuevo horario»</td></tr>
-<tr><td>Cancela</td><td>Etapa 5</td><td>«Ya no voy»</td><td>Cancela, <code>cancelo</code>, <code>vg_cita_cancelada</code></td><td><span class="fin">Fin</span> o <span class="loop">etapa 3</span> con «Agendar otra fecha»</td></tr>
-<tr><td>Se libera</td><td>Etapa 6</td><td>Nunca respondió</td><td>Cancela, abre el horario, <code>vg_cita_liberada_con_opcion</code></td><td><span class="fin">Fin</span> o <span class="loop">etapa 3</span> con «Quiero otra cita»</td></tr>
-<tr><td>No asistió</td><td>Etapa 8</td><td>«Reagendar en oficina» / «Sí, reagendar»</td><td>Cancela la cita perdida, suma un cambio</td><td class="loop">Etapa 3, misma sucursal</td></tr>
-<tr><td>No asistió → en línea</td><td>Etapa 8</td><td>«Prefiero en línea»</td><td>El bot ofrece el calendario Online</td><td class="loop">Etapa 3, con Erika por la línea en línea</td></tr>
-<tr><td>No compró, reagendó</td><td>Etapa 9</td><td>Reporte</td><td>Tarjeta a Agendó consultoría</td><td class="loop">Etapa 3, sin guía</td></tr>
-<tr><td>No agendó</td><td>Etapa 3</td><td>«Quiero agendar» (24 h o día 7)</td><td>El bot ofrece horarios</td><td class="loop">Etapa 3</td></tr>
-<tr><td>Más tiempo para pagar</td><td>Etapa 10</td><td>«Necesito más tiempo»</td><td>Tarea; el asesor cambia la fecha y la cobranza reinicia</td><td class="loop">Cobranza</td></tr>
-<tr><td>Tercera reagenda</td><td>Etapas 5 a 8</td><td>Cualquier cambio</td><td>Pasa a un asesor (tarea); ya no sale la plantilla</td><td>Asesor</td></tr>
-<tr><td>No quiere seguir</td><td>3, 5, 6, 8, 9</td><td>«Ahora no», «Ya no me interesa», silencio</td><td><code>nutricion_larga</code> (la nutrición es fase 2)</td><td class="fin">Fin</td></tr>
+<tr><th>Salida</th><th>Rama</th><th>Dónde</th><th>Botón o acción</th><th>Qué hace el sistema</th><th>Regresa a</th><th>Se prueba en</th></tr>
+<tr><td>Cambio de horario</td><td><span class="cod">A2</span></td><td>Etapas 5, 6, 7</td><td>«Necesito cambiarla» (botón o llamada)</td><td>Cancela, suma un cambio, tarjeta a Calificado, <code>vg_cambio_horario</code></td><td class="loop">Etapa 3 con «Elegir nuevo horario»</td><td>R4 (llamada) · R5 (botón del recordatorio)</td></tr>
+<tr><td>Cancela</td><td><span class="cod">A3</span></td><td>Etapa 5</td><td>«Ya no voy»</td><td>Cancela, <code>cancelo</code>, <code>vg_cita_cancelada</code></td><td><span class="fin">Fin</span> o <span class="loop">etapa 3</span> con «Agendar otra fecha»</td><td>R2 (llamada) · R3 (botón)</td></tr>
+<tr><td>Se libera</td><td><span class="cod">A4</span></td><td>Etapa 6</td><td>Nunca respondió</td><td>Cancela, abre el horario, <code>vg_cita_liberada_con_opcion</code></td><td><span class="fin">Fin</span> o <span class="loop">etapa 3</span> con «Quiero otra cita»</td><td>R3</td></tr>
+<tr><td>No asistió</td><td><span class="cod">B2</span></td><td>Etapa 8</td><td>«Reagendar en oficina» / «Sí, reagendar»</td><td>Cancela la cita perdida, suma un cambio</td><td class="loop">Etapa 3, misma sucursal</td><td>Otra plaza (Guadalajara)</td></tr>
+<tr><td>No asistió → en línea</td><td><span class="cod">B2</span></td><td>Etapa 8</td><td>«Prefiero en línea»</td><td>El bot ofrece el calendario Online</td><td class="loop">Etapa 3, con Erika por la línea en línea</td><td>R5</td></tr>
+<tr><td>No compró, reagendó</td><td><span class="cod">C3</span></td><td>Etapa 9</td><td>Reporte</td><td>Tarjeta a Agendó consultoría</td><td class="loop">Etapa 3, sin guía</td><td>R1</td></tr>
+<tr><td>No agendó</td><td><span class="cod">S2</span></td><td>Etapa 3</td><td>«Quiero agendar» (24 h) o «Sí me interesa» (día 7)</td><td>El bot ofrece horarios</td><td class="loop">Etapa 3</td><td>R7</td></tr>
+<tr><td>Más tiempo para pagar</td><td><span class="cod">C2</span></td><td>Etapa 10</td><td>«Necesito más tiempo»</td><td>Tarea; el asesor cambia la fecha y la cobranza reinicia</td><td class="loop">Cobranza</td><td>R1</td></tr>
+<tr><td>Tercera reagenda</td><td>—</td><td>Etapas 5 a 8</td><td>Cualquier cambio</td><td>Pasa a un asesor (tarea); ya no sale la plantilla</td><td>Asesor</td><td>R5</td></tr>
+<tr><td>No quiere seguir</td><td><span class="cod">S2</span> <span class="cod">B2</span> <span class="cod">C5</span></td><td>3, 5, 6, 8, 9</td><td>«Ahora no», «Ya no me interesa», silencio, segunda falta, perdido</td><td><code>nutricion_larga</code> (la nutrición es fase 2)</td><td class="fin">Fin</td><td>R1 («Ahora no», «Ya no me interesa») · Otra plaza (segunda falta) · R5 (perdido)</td></tr>
 </table>
 <p class="txt"><b>Ciclo de confirmación</b> (según cuántos días faltan al agendar): <b>Completo</b> (3–4 días): llamada 10:00 → 18:00 → 8:00 decide · <b>Recortado</b> (2 días, antes de las 6 PM): 18:00 → 8:00 decide · <b>Mínimo</b> (mañana u hoy): solo el recordatorio del día; nunca se libera. El triaje no se repite al reagendar.</p>
 <h3 class="sub">Cómo se filtra el no-show</h3>
@@ -271,21 +289,104 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 </table>
 
 <!-- ============ 7 RECORRIDOS ============ -->
-<h2 class="sec" id="recorridos">Los 7 recorridos probados</h2>
-<p class="secsub">Con 7 recorridos de punta a punta se cubren las 3 bifurcaciones, las 2 salidas tempranas y todos los bucles. Del 2 al 5 se encadenan: el botón con que termina uno aparta la cita del siguiente.</p>
+<h2 class="sec" id="recorridos">Los 7 recorridos sobre el árbol</h2>
+<p class="secsub">Las <b>10 etapas</b> son el mapa y los <b>bucles</b> son los regresos a la etapa 3. Cada <b>recorrido</b> es un camino de punta a punta sobre ese mapa: entra por el bot, pasa por unas ramas, toma un bucle y sigue en el recorrido siguiente. Con los 7 recorridos y otra plaza se pasa por todas las ramas y todos los bucles.</p>
+<p class="txt">Cómo se lee la tabla: <b style="color:var(--turq)">●</b> pasa por ahí · <b style="color:var(--turq)">↺</b> toma ese bucle y regresa a la etapa 3 · <b style="color:var(--nar)">FIN</b> termina ahí · <b style="color:var(--turq)">✅</b> queda como cliente. <b>OP</b> = otra plaza (Guadalajara), que sigue a R7 con el mismo teléfono.</p>
+<div class="scroll"><table class="mx">
+<tr><th></th><th class="g" colspan="3">Tel. Mike · día 1</th><th class="g" colspan="2">Tel. Mike · día 2</th><th class="g" colspan="2">Tel. 2 · día 1</th><th class="g">Tel. 2 · día 2</th></tr>
+<tr><th>Etapa y rama</th><th class="r">R2</th><th class="r">R3</th><th class="r">R4</th><th class="r">R5</th><th class="r">R1</th><th class="r">R7</th><th class="r">OP</th><th class="r">R6</th></tr>
+<tr class="et"><td colspan="9">Etapas 1 y 2 · Escribe y el bot pregunta ciudad y caso</td></tr>
+<tr><td>Lead nuevo desde el bot; sucursal y asesor asignados</td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m">●</td><td class="m"></td><td class="m">●</td></tr>
+<tr class="et"><td colspan="9">Etapa 3 · Califica y agenda</td></tr>
+<tr><td><span class="cod">S1</span> D: pide garantía → el bot cierra</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m fn">FIN</td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">S2</span> Califica y no agenda → 24 h y día 7</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m fn">FIN</td><td class="m">↺</td><td class="m"></td><td class="m"></td></tr>
+<tr><td>Primera cita: confirmación + guía con imagen</td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td></tr>
+<tr><td>Cita nueva por bucle: confirmación sin guía</td><td class="m"></td><td class="m">●</td><td class="m">●</td><td class="m">●</td><td class="m">●</td><td class="m"></td><td class="m">●</td><td class="m"></td></tr>
+<tr><td>Expert: aviso de $1,500 y <code>vg_expert_cita</code></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td></tr>
+<tr><td>Pide «en línea» escribiendo, con cita activa</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">↺</td></tr>
+<tr class="et"><td colspan="9">Etapa 4 · Triaje a los 5 minutos (Sofía solo llama al teléfono de Mike)</td></tr>
+<tr><td>Llamada de triaje: registra qué tan seguro va</td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr class="et"><td colspan="9">Etapa 5 · Confirmación, dos días antes</td></tr>
+<tr><td><span class="cod">A1</span> Confirmó (botón o llamada)</td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m">●</td></tr>
+<tr><td><span class="cod">A2</span> Pide cambio → <code>vg_cambio_horario</code></td><td class="m"></td><td class="m"></td><td class="m">↺</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">A3</span> Ya no va → <code>vg_cita_cancelada</code></td><td class="m">↺</td><td class="m">↺</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">A4</span> No contestó nada</td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr class="et"><td colspan="9">Etapa 6 · Un día antes, 8:00</td></tr>
+<tr><td>Nunca respondió → se libera → «Quiero otra cita»</td><td class="m"></td><td class="m">↺</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td>Mostró interés en el triaje → no se libera, recordatorio</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td>Recordatorio de mañana</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td></tr>
+<tr><td>«Necesito cambiarla» → tercera reagenda → asesor</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr class="et"><td colspan="9">Etapa 7 · Día de la cita</td></tr>
+<tr><td>Recordatorio del día y ficha al asesor 1 h antes</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m">●</td><td class="m"></td><td class="m">●</td><td class="m">●</td></tr>
+<tr class="et"><td colspan="9">Etapa 8 · Llegada o no-show</td></tr>
+<tr><td><span class="cod">B1</span> Llegó (QR del cartel, «Ya llegué» o el asesor marca)</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m">●</td><td class="m"></td><td class="m">●</td><td class="m">●</td></tr>
+<tr><td><span class="cod">B2</span> No llegó → «Prefiero en línea»</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">↺</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">B2</span> No llegó → «Reagendar en oficina»</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">↺</td><td class="m"></td></tr>
+<tr><td><span class="cod">B2</span> No llegó → «Ya no me interesa»</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m fn">FIN</td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">B2</span> Segunda falta</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m fn">FIN</td><td class="m"></td></tr>
+<tr class="et"><td colspan="9">Etapa 9 · Consultoría y Reporte del asesor</td></tr>
+<tr><td>2 h sin Reporte (alerta) · cortesía a las 3 h</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">C1</span> Liquidó en una exhibición</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">✅</td><td class="m">✅</td></tr>
+<tr><td><span class="cod">C2</span> Dejó anticipo</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">C3</span> No compró, reagendó</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">↺</td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">C4</span> Lo va a pensar → cortesía</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">C5</span> Perdido</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m fn">FIN</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td><span class="cod">C6</span> Expert: pagó su diagnóstico → expediente</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td></tr>
+<tr class="et"><td colspan="9">Etapa 10 · Firma, cobranza y cierre</td></tr>
+<tr><td>Aviso por correo y firma</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m">●</td><td class="m">●</td></tr>
+<tr><td>Cobranza: los 3 botones y fecha nueva</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td>Trunco a los 30 días y después paga</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+<tr><td>Pago con enlace (Mercado Pago)</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">●</td></tr>
+<tr><td>Carta compromiso → cliente y Trámite con su asesor</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m">✅</td><td class="m"></td><td class="m">✅</td><td class="m">✅</td></tr>
+</table></div>
+<h3 class="sub">Cada recorrido, paso por paso</h3>
+<p class="txt">Del R2 al R5 van encadenados en el teléfono de Mike: el botón con que termina uno aparta la cita del siguiente. R7 y la otra plaza van seguidos en el teléfono 2. El ✅ con fecha es la vez que ya pasó completo.</p>
 <div class="rgrid">
-<div class="rc"><h4>R1 · Camino feliz <span class="pill ok">✅ 22 nov</span></h4><p>Anticipo → cobranza → liquida.</p><ol><li>Llega y el asesor reporta anticipo por transferencia con captura.</li><li>Aviso por correo y firma en la tablet → Abonando.</li><li>Cobranza: toca los 3 botones; nueva fecha reinicia.</li><li>Abono del saldo → Liquidado → Carta → cliente, Trámite, felicitación.</li><li>El bot ya no contesta a un cliente.</li></ol></div>
-<div class="rc"><h4>R2 · Cancela por llamada <span class="pill ok">✅ 23 nov</span></h4><p>Ciclo completo → «ya no voy» en la llamada de las 10:00.</p><ol><li>Confirmación + guía con imagen.</li><li>Triaje: sí voy (no manda plantilla).</li><li>Llamada de confirmación: ya no voy → cancela, tarjeta a Calificado, <code>vg_cita_cancelada</code>.</li><li>«Agendar otra fecha» → el bot aparta a 2 días → R3.</li></ol></div>
-<div class="rc"><h4>R3 · Silencio y liberación <span class="pill ok">✅ 23 nov</span></h4><p>Ciclo recortado, sin contestar nada.</p><ol><li>18:00 <code>vg_confirma_asistencia</code> sin tocar.</li><li>8:00 se libera: cita cancelada, horario libre.</li><li>«Quiero otra cita» → aparta → luego «Ya no voy» por botón → «Agendar otra fecha» → R4.</li></ol><p><span class="pill pend">Falta</span> «Ya no voy» por el botón de las 18:00.</p></div>
-<div class="rc"><h4>R4 · Pide cambio por llamada <span class="pill ok">✅ 23 nov</span></h4><p>Ciclo completo → «necesito cambiarla».</p><ol><li>Toca «Ahí estaré» → Confirmó.</li><li>Llamada: necesito cambiarla → cancela, +1 cambio, <code>vg_cambio_horario</code>.</li><li>«Elegir nuevo horario» → aparta para mañana → R5.</li></ol></div>
-<div class="rc"><h4>R5 · No llega → en línea <span class="pill ok">✅ 27 nov</span></h4><p>Ciclo mínimo → no-show → en línea → lo va a pensar.</p><ol><li>Recordatorio del día y ficha al asesor; no llega.</li><li>6:30 PM: cita perdida cancelada, <code>vg_no_asistio_opcion_online</code>.</li><li>«Prefiero en línea» → el bot aparta en el calendario Online con Erika.</li><li>Asiste en línea → Reporte «lo va a pensar» → cortesía 3 h.</li></ol><p><span class="pill pend">Falta</span> «Reagendar en oficina» por el flujo real.</p></div>
-<div class="rc"><h4>R6 · Expert <span class="pill ok">✅ 24 nov</span></h4><p>Oficina y en línea; contrata y no contrata.</p><ol><li>El bot detecta Expert y avisa los $1,500 antes de agendar.</li><li><code>vg_expert_cita</code>; en línea, tarea de cobro a Erika antes de conectarse.</li><li>Reporte «Expert: pagó su diagnóstico» → Aviso → expediente a los 3 días → botones Hoy/Mañana/Duda.</li><li>Si contrata: venta nueva con los $1,500 a cuenta.</li></ol><p><span class="pill pend">Falta</span> pago por pasarela.</p></div>
-<div class="rc"><h4>R7 · Sin cita <span class="pill ok">✅ 25 nov</span></h4><p>No califica (D) y no agendó.</p><ol><li>D: pide garantía → el bot cierra, sin plantillas.</li><li>No agendó: 24 h <code>vg_retomar_cita</code> → «Quiero agendar» → el bot ofrece horarios.</li><li>«Tengo una duda» → el bot contesta.</li></ol><p><span class="pill pend">Falta</span> respuesta del bot a «Ahora no» (menor).</p></div>
+<div class="rc"><h4>R2 · Cancela por llamada</h4><p><span class="dia">Tel. Mike · día 1</span> <span class="pill ok">✅ 23 nov</span></p>
+<div class="camino"><span>1 Escribe</span><i>→</i><span>2 Bot</span><i>→</i><span>3 Agenda a 3–4 días</span><i>→</i><span>4 Triaje «sí voy»</span><i>→</i><span>5 Llamada: «ya no voy»</span><i>→</i><span class="lp">↺ «Agendar otra fecha»</span></div>
+<p>Ramas: <span class="cod">A3</span> por llamada · bucle de cancelación.</p>
+<ol><li>Lead limpio en Aguascalientes; queda asignado a su asesor.</li><li>Confirmación + guía con imagen; «Ver ubicación» abre el mapa.</li><li>Triaje: dice que sí va (no manda plantilla).</li><li>Llamada de las 10:00: «ya no voy» → cancela, tarjeta a Calificado, <code>vg_cita_cancelada</code>.</li><li>«Agendar otra fecha» → el bot aparta a 2 días → R3.</li></ol></div>
+<div class="rc"><h4>R3 · Silencio y liberación</h4><p><span class="dia">Tel. Mike · día 1</span> <span class="pill ok">✅ 23 nov</span></p>
+<div class="camino"><span class="lp">↺ 3 Cita a 2 días</span><i>→</i><span>5 Silencio</span><i>→</i><span>6 Se libera</span><i>→</i><span class="lp">↺ «Quiero otra cita»</span><i>→</i><span>5 «Ya no voy» (botón)</span><i>→</i><span class="lp">↺ «Agendar otra fecha»</span></div>
+<p>Ramas: <span class="cod">A4</span> · liberación · <span class="cod">A3</span> por botón · 2 bucles.</p>
+<ol><li>Cita nueva sin guía; el triaje no se repite.</li><li>18:00 <code>vg_confirma_asistencia</code>, sin tocar.</li><li>8:00: se libera, horario libre, <code>vg_cita_liberada_con_opcion</code>.</li><li>«Quiero otra cita» → aparta a 2 días.</li><li>18:00: toca «Ya no voy»; luego «Sí voy» en el mismo mensaje (nunca dos respuestas).</li><li>«Agendar otra fecha» → aparta a 3–4 días → R4.</li></ol></div>
+<div class="rc"><h4>R4 · Confirma y pide cambio</h4><p><span class="dia">Tel. Mike · día 1</span> <span class="pill ok">✅ 23 nov</span></p>
+<div class="camino"><span class="lp">↺ 3 Cita a 3–4 días</span><i>→</i><span>5 «Ahí estaré»</span><i>→</i><span>5 Llamada: «necesito cambiarla»</span><i>→</i><span class="lp">↺ «Elegir nuevo horario»</span></div>
+<p>Ramas: <span class="cod">A1</span> por botón · <span class="cod">A2</span> por llamada · bucle de cambio.</p>
+<ol><li>Antes: Claude deja <i>Veces reagendó</i> en 0, para que la tercera reagenda caiga a propósito en R5.</li><li>«Ahí estaré» → Confirmó, sin mensaje de más.</li><li>Llamada: primero una respuesta ambigua, luego «necesito cambiarla» → cancela, +1 cambio, <code>vg_cambio_horario</code>.</li><li>«Elegir nuevo horario» → aparta para mañana → R5.</li></ol></div>
+<div class="rc"><h4>R5 · No llega → en línea → lo va a pensar</h4><p><span class="dia">Tel. Mike · día 2</span> <span class="pill ok">✅ 27 nov</span></p>
+<div class="camino"><span class="lp">↺ 3 Cita mañana</span><i>→</i><span>7 Recordatorio</span><i>→</i><span>8 No llega</span><i>→</i><span class="lp">↺ «Prefiero en línea»</span><i>→</i><span>5 «Ahí estaré»</span><i>→</i><span>6 «Necesito cambiarla»: 3.ª → asesor</span><i>→</i><span>8 Asiste en línea</span><i>→</i><span>9 Lo va a pensar</span><i>→</i><span class="f">FIN Perdido</span></div>
+<p>Ramas: <span class="cod">B2</span> en línea · tercera reagenda · <span class="cod">B1</span> en línea · <span class="cod">C4</span> · <span class="cod">C5</span>.</p>
+<ol><li>Ciclo mínimo: solo el recordatorio del día y la ficha al asesor.</li><li>6:30 PM sin llegar → <code>vg_no_asistio_opcion_online</code> → «Prefiero en línea» → cita Online con Erika.</li><li>Recordatorio en línea: «Necesito cambiarla» → tercera reagenda: tarea a Erika, sin plantilla; Erika aparta a mano.</li><li>Erika la marca como Asistió → Reporte «lo va a pensar» → cortesía a las 3 h → «Lo estoy pensando».</li><li>Al cerrar el seguimiento, el asesor lo reporta como perdido.</li></ol></div>
+<div class="rc"><h4>R1 · Camino feliz, con dos salidas antes</h4><p><span class="dia">Tel. Mike · día 2</span> <span class="pill ok">✅ 22 nov</span></p>
+<div class="camino"><span>1 Escribe</span><i>→</i><span>3 No agenda</span><i>→</i><span class="f">FIN «Ahora no»</span><i>→</i><span>vuelve</span><i>→</i><span>8 No llega</span><i>→</i><span class="f">FIN «Ya no me interesa»</span><i>→</i><span>vuelve</span><i>→</i><span>4 Triaje Alto</span><i>→</i><span>6 No se libera</span><i>→</i><span>8 QR</span><i>→</i><span class="lp">↺ 9 Reagendó</span><i>→</i><span>8 «Ya llegué»</span><i>→</i><span>9 Anticipo</span><i>→</i><span>10 Cobranza</span><i>→</i><span>Trunco</span><i>→</i><span>Paga</span><i>→</i><span class="w">✅ Cliente</span></div>
+<p>Ramas: <span class="cod">S2</span> salida · <span class="cod">B2</span> salida · <span class="cod">A4</span> mostró interés · <span class="cod">B1</span> · <span class="cod">C3</span> · <span class="cod">C2</span> · Trunco.</p>
+<ol><li>Lead limpio: califica y no agenda → 24 h <code>vg_retomar_cita</code> → «Ahora no» → fin.</li><li>Vuelve a escribir → aparta para hoy → no llega → «Ya no me interesa» → fin.</li><li>Vuelve otra vez → aparta a 3–4 días → triaje Alto → no contesta la llamada ni las 18:00 → a las 8:00 recordatorio (no se libera).</li><li>Llega con el QR del cartel → 2 h sin Reporte (alerta) → Reporte «no compró, reagendó» → cita nueva → «Ya llegué».</li><li>Reporte: anticipo por transferencia → Aviso y firma → cobranza con los 3 botones y fecha nueva.</li><li>30 días sin pago → Trunco → paga el saldo → Liquidado, se limpia lo de Trunco → Carta → cliente, Trámite con su asesor → el bot ya no le contesta.</li></ol></div>
+<div class="rc"><h4>R7 · Sin cita</h4><p><span class="dia">Tel. 2 · día 1</span> <span class="pill ok">✅ 25 nov</span></p>
+<div class="camino"><span>1 Escribe</span><i>→</i><span>3 Pide garantía</span><i>→</i><span class="f">FIN D</span><i>→</i><span>limpieza</span><i>→</i><span>3 No agenda</span><i>→</i><span>24 h «Tengo una duda»</span><i>→</i><span>Día 7 «Sí me interesa»</span><i>→</i><span class="lp">↺ a Otra plaza</span></div>
+<p>Ramas: <span class="cod">S1</span> · <span class="cod">S2</span> con regreso.</p>
+<ol><li>D: pide garantía → el bot cierra, <code>lead_descalificado</code>, sin plantillas.</li><li>Limpieza; califica y no aparta.</li><li>24 h <code>vg_retomar_cita</code> por la línea general → «Tengo una duda» → el bot contesta.</li><li>Día 7 <code>vg_ultimo_intento</code> → «Sí me interesa» → el bot aparta en Guadalajara → Otra plaza.</li></ol></div>
+<div class="rc"><h4>OP · Otra plaza (Guadalajara)</h4><p><span class="dia">Tel. 2 · día 1</span> <span class="pill pend">nunca probada</span></p>
+<div class="camino"><span>3 Cita a 2 días en GDL</span><i>→</i><span>5 «Sí voy» 18:00</span><i>→</i><span>6 Recordatorio</span><i>→</i><span>8 No llega</span><i>→</i><span class="lp">↺ «Reagendar en oficina»</span><i>→</i><span>8 Segunda falta</span><i>→</i><span class="f">FIN</span><i>→</i><span>vuelve</span><i>→</i><span>3 Cita a 5 días</span><i>→</i><span>8 «Ya llegué»</span><i>→</i><span>9 Liquida</span><i>→</i><span class="w">✅ Cliente</span></div>
+<p>Ramas: <span class="cod">A1</span> por botón · <span class="cod">B2</span> en oficina · segunda falta · <span class="cod">B1</span> · <span class="cod">C1</span>.</p>
+<ol><li>Cada mensaje sale por la línea de Guadalajara y la tarjeta queda con su asesor (Carlos). Guía con imagen la primera vez.</li><li>Sin llamadas (Sofía solo llama al teléfono de Mike), por eso se aparta a 2 días.</li><li>No llega → «Reagendar en oficina» → no llega otra vez → segunda falta: <code>nutricion_larga</code>, sin mensaje.</li><li>Vuelve a escribir → cita a 5 días (ciclo mínimo) → «Ya llegué» → Carlos reporta la liquidación en una exhibición → Aviso y Carta → cliente.</li></ol></div>
+<div class="rc"><h4>R6 · Expert</h4><p><span class="dia">Tel. 2 · día 2</span> <span class="pill ok">✅ 24 nov</span></p>
+<div class="camino"><span>1 Escribe</span><i>→</i><span>2 Visa de inversionista</span><i>→</i><span>3 Aviso $1,500</span><i>→</i><span class="lp">↺ «mejor en línea»</span><i>→</i><span>5 «Ahí estaré»</span><i>→</i><span>7 Tarea de cobro</span><i>→</i><span>Paga con enlace</span><i>→</i><span>8 Asiste</span><i>→</i><span>9 Pagó diagnóstico</span><i>→</i><span>10 Expediente</span><i>→</i><span class="w">✅ Contrata</span></div>
+<p>Ramas: Expert · <span class="cod">A1</span> · <span class="cod">B1</span> en línea · <span class="cod">C6</span> → <span class="cod">C1</span> · pasarela.</p>
+<ol><li>Limpieza del teléfono 2 a lead nuevo.</li><li>El bot lo detecta como Expert y avisa los $1,500 antes de agendar; aparta en oficina.</li><li>Escribe «mejor en línea» con la cita activa → el bot la pasa a Online con Erika.</li><li>Tarea a Erika «Cobra el diagnóstico antes de conectarte» → Mike paga el enlace de prueba.</li><li>Reporte «Expert: pagó su diagnóstico» → Aviso → expediente a los 3 días → «Hoy».</li><li>Contrata: Reporte de liquidación con los $1,500 a cuenta → Carta → cliente.</li></ol></div>
 </div>
 
 <!-- ============ PRUEBA FINAL ============ -->
-<h2 class="sec" id="prueba">La prueba final de punta a punta</h2>
-<p class="secsub">Al terminar los pendientes se repite cada recorrido con todas sus variantes, ya con las líneas reales de Dapta y la pasarela. Debe salir sin ninguna falla.</p>
+<h2 class="sec" id="prueba">La auditoría final: 2 días, 2 teléfonos</h2>
+<p class="secsub">Es la prueba de punta a punta de los recorridos de arriba, con todas sus ramas, sus bucles y otra plaza. Cada recorrido arranca en el bot con un lead limpio. Antes de cada limpieza hay respaldo y visto bueno de Mike. Las esperas se fuerzan. <span class="pill pend">por aprobar</span></p>
+<table>
+<tr><th></th><th>Teléfono de Mike (Aguascalientes)</th><th>Teléfono 2 (Guadalajara)</th></tr>
+<tr><td><b>Día 1</b></td><td>R2 → R3 → R4, en cadena · 3 de Marketing</td><td>R7 → Otra plaza · 4 de Marketing</td></tr>
+<tr><td><b>Día 2</b></td><td>R5 → limpieza → R1 · 3 de Marketing</td><td>Limpieza → R6 Expert · 1 de Marketing</td></tr>
+<tr><td><b>Al final</b></td><td colspan="2">Llamadas de Sofía por lada, con las líneas mexicanas de José: una llamada por sucursal cambiando la <i>Sucursal</i> del contacto de prueba. No manda plantillas.</td></tr>
+</table>
+<p class="txt"><b>Plantillas de Marketing (unas 11 en total).</b> El 15 nov pasaron 22 en un día y el 23 nov 17, sin rechazos, porque Mike iba contestando. Meta solo frenó el 18 nov, tras 3 días sin respuesta y con 4 plantillas iguales en 6 minutos. Reglas: (1) contestar o tocar cada mensaje; (2) no disparar la misma plantilla varias veces seguidas; (3) si Meta frena una, ese recorrido sigue en el otro teléfono.</p>
+<p class="txt"><b>Antes de empezar:</b> revisar el saldo de la billetera de High Level (el 26 nov falló un mensaje por saldo) · poner <code>contacto_prueba</code> al teléfono 2 para que el bot le conteste · el teléfono 2 no recibe llamadas de Sofía (solo llama al contacto de prueba de Mike).</p>
 <table>
 <tr><th>#</th><th>Un paso se palomea solo si…</th><th>Dónde se ve</th></tr>
 <tr><td>1</td><td>El flujo corre a su hora; ninguna espera se salta</td><td>Registros de ejecución</td></tr>
@@ -295,7 +396,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <tr><td>5</td><td>Avisos y tareas le llegan al asesor asignado y vencen al momento</td><td>Campana, tablet, Tareas</td></tr>
 <tr><td>6</td><td>No sale nada de más</td><td>WhatsApp</td></tr>
 </table>
-<p class="txt"><b>Variantes que entran:</b> respuesta ambigua por llamada · cancelar y reagendar · tocar otro botón del mismo mensaje · cita a 5 días · Expert en línea, sin correo, que no llega, que contrata, que no contrata y con pasarela · «Reagendar en oficina» · pedir «en línea» escribiendo con cita activa · otra plaza (cada mensaje por su línea) · cliente que llega directo a sucursal. Máximo un mensaje de Marketing al día al número de prueba, para no topar el límite de Meta.</p>
+<p class="txt"><b>Variantes, ya repartidas:</b> respuesta ambigua por llamada (R4) · otro botón del mismo mensaje (R3) · cita a 5 días (Otra plaza) · «en línea» escrito con cita activa (R6) · QR del cartel (R1) · cobro antes de la videollamada (R6) · Trunco que después paga (R1).</p>
 
 <!-- ============ FLUJOS ============ -->
 <h2 class="sec" id="flujos">Las automatizaciones (66)</h2>
