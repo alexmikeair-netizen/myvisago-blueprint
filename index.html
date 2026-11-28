@@ -100,7 +100,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 </nav>
 
 <div class="kpis">
-<div class="kpi"><b>62</b><span>flujos en la cuenta (32 principales, 6 de respuesta, 19 mini flujos y 5 de prueba)</span></div>
+<div class="kpi"><b>63</b><span>flujos en la cuenta (33 principales, 6 de respuesta, 19 mini flujos y 5 de prueba)</span></div>
 <div class="kpi"><b>23</b><span>plantillas de WhatsApp en uso</span></div>
 <div class="kpi"><b>7</b><span>líneas de WhatsApp (5 sucursales, en línea y general)</span></div>
 <div class="kpi"><b>104</b><span>campos del cliente</span></div>
@@ -176,7 +176,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 </div></details>
 
 <details class="etapa"><summary><span class="etapa-n">Etapa 9</span><span class="etapa-t">Consultoría y Reporte del asesor</span><span class="etapa-s">El único registro del resultado y del dinero</span></summary><div class="cuerpo">
-<div class="paso"><span class="quien q-hu">Asesor</span><div><h4>Consultoría y Reporte</h4><p>Receta un paquete (no presenta menú), cobra y llena el Reporte en 1 o 2 minutos. El precio se pone solo según el paquete.</p><div class="tec"><span class="t-f">VG·12 Reporte del asesor</span><span class="t-p">vg_pago_recibido</span><span class="t-c">Resultado de la cita</span><span class="t-c">Estado de pago</span><span class="t-c">Saldo pendiente</span></div></div></div>
+<div class="paso"><span class="quien q-hu">Asesor</span><div><h4>Consultoría y Reporte</h4><p>Receta un paquete (no presenta menú), cobra y llena el Reporte en 1 o 2 minutos. El precio se pone solo según el paquete.</p><div class="tec"><span class="t-f">VG·43 Sucursal y asesor</span><span class="t-f">VG·12 Reporte del asesor</span><span class="t-p">vg_pago_recibido</span><span class="t-c">Resultado de la cita</span><span class="t-c">Estado de pago</span><span class="t-c">Saldo pendiente</span></div></div></div>
 <div class="paso"><span class="quien q-hl">High Level</span><div><h4>Controles</h4><p>2 horas sin Reporte → tarea y alerta. 3 horas después, si no compró → cortesía con 3 botones. El valor de la tarjeta toma el precio del paquete.</p><div class="tec"><span class="t-f">VG·14</span><span class="t-f">VG·13</span><span class="t-f">R13</span><span class="t-f">VG·36</span><span class="t-p">vg_seguimiento_asesoria</span><span class="t-b">Ya inicié mi trámite</span><span class="t-b">Lo estoy pensando</span><span class="t-b">Tengo una duda</span><span class="t-e">revisar_silencio</span></div></div></div>
 </div></details>
 
@@ -298,7 +298,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <p class="txt"><b>Variantes que entran:</b> respuesta ambigua por llamada · cancelar y reagendar · tocar otro botón del mismo mensaje · cita a 5 días · Expert en línea, sin correo, que no llega, que contrata, que no contrata y con pasarela · «Reagendar en oficina» · pedir «en línea» escribiendo con cita activa · otra plaza (cada mensaje por su línea) · cliente que llega directo a sucursal. Máximo un mensaje de Marketing al día al número de prueba, para no topar el límite de Meta.</p>
 
 <!-- ============ FLUJOS ============ -->
-<h2 class="sec" id="flujos">Las automatizaciones (62)</h2>
+<h2 class="sec" id="flujos">Las automatizaciones (63)</h2>
 <p class="secsub">Leídas de la cuenta el 27 de noviembre. Todas publicadas, salvo VG·01 (se publica al encender redes) y los respaldos.</p>
 <h3 class="sub">Principales</h3>
 <table>
@@ -315,7 +315,8 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <tr><td class="cod">VG·11A Anticipo</td><td>Estado de pago = Anticipo</td><td>Aviso por correo desde su sucursal</td></tr>
 <tr><td class="cod">VG·11B Liquidación</td><td>Estado de pago = Liquidado</td><td>Aviso (si falta) y Carta compromiso</td></tr>
 <tr><td class="cod">VG·11C Cierre</td><td>Firma de un documento</td><td>Abonando o Liquidado, Ganada, Trámite, felicitación, compra a Meta</td></tr>
-<tr><td class="cod">VG·12 Reporte</td><td>Se envía el Reporte</td><td>Precio, resultado, pagos, saldo, estado, comprobante</td></tr>
+<tr><td class="cod">VG·12 Reporte</td><td>Se envía el Reporte</td><td>Espera 1 minuto a VG·43; precio, resultado, pagos, saldo, estado, comprobante</td></tr>
+<tr><td class="cod">VG·43 Sucursal y asesor</td><td>Se envía el Reporte</td><td>Sucursal y asesor según lo elegido; tarjeta nueva a quien llegó sin cita</td></tr>
 <tr><td class="cod">VG·13 Cortesía</td><td>Asistió (+3 h)</td><td>Seguimiento a quien no compró</td></tr>
 <tr><td class="cod">VG·14 Reporte pendiente</td><td>Asistió (+2 h)</td><td>Alerta y tarea si no hay Reporte</td></tr>
 <tr><td class="cod">VG·26 Bot calificó</td><td>Cambia la clasificación</td><td>D o Calificado · caso; evento Lead</td></tr>
@@ -380,12 +381,14 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 
 <!-- ============ REPORTE ============ -->
 <h2 class="sec" id="reporte">El Reporte del asesor (formulario)</h2>
-<p class="secsub">17 preguntas; cada una aparece solo cuando aplica. Llega en el aviso de llegada con el teléfono del cliente ya puesto. <b>Nuevo el 27 de noviembre:</b> dos preguntas obligatorias de origen.</p>
+<p class="secsub">24 preguntas; cada una aparece solo cuando aplica. Llega en el aviso de llegada con el teléfono del cliente ya puesto. <b>Nuevo el 27 de noviembre:</b> preguntas de origen, sucursal primero con sus asesores, cliente sin cita y comprobante para todo pago.</p>
 <table>
 <tr><th>Pregunta</th><th>Aparece cuando</th></tr>
-<tr><td>Teléfono del cliente · ¿Quién atendió? · ¿Qué vas a reportar?</td><td>Siempre</td></tr>
+<tr><td>Teléfono del cliente · <b>¿En qué sucursal lo atendiste?</b> <span class="pill ok">nuevo</span> · ¿Qué vas a reportar?</td><td>Siempre</td></tr>
+<tr><td><b>¿Quién atendió?</b> — solo aparecen los asesores de la sucursal elegida (así nadie reporta una venta de otra sucursal) <span class="pill ok">nuevo</span></td><td>Según la sucursal</td></tr>
 <tr><td><b>¿Cómo nos conoció?</b> (TikTok · Instagram · Facebook · Sitio web · Recomendación · Otro) <span class="pill ok">nuevo</span></td><td>Resultado de la consultoría (obligatoria)</td></tr>
 <tr><td><b>¿Dónde agendó su cita?</b> (WhatsApp · Facebook · Instagram · TikTok · Directo en sucursal, sin cita) <span class="pill ok">nuevo</span></td><td>Resultado de la consultoría (obligatoria)</td></tr>
+<tr><td><b>Nombre completo del cliente</b> (llegó sin cita): el sistema le crea su tarjeta con el asesor de la sucursal <span class="pill ok">nuevo</span></td><td>Si agendó «Directo en sucursal»</td></tr>
 <tr><td>¿Cómo terminó la consultoría? · En una frase: su verdadera preocupación</td><td>Resultado de la consultoría</td></tr>
 <tr><td>Paquete · Correo</td><td>Liquidó o dejó anticipo</td></tr>
 <tr><td>Precio total</td><td>Solo Expert (se cotiza)</td></tr>
@@ -393,7 +396,8 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <tr><td>¿Cómo pagó? (Transferencia · Efectivo · Terminal · QR · Pasarela)</td><td>Cuando hay pago</td></tr>
 <tr><td>¿Por qué deja anticipo? · ¿Para cuándo paga lo que falta?</td><td>Anticipo (la fecha también en abono)</td></tr>
 <tr><td>¿Por qué no compró?</td><td>No compró o cliente perdido</td></tr>
-<tr><td>Comprobante de pago · «Verifiqué el depósito»</td><td>Transferencia</td></tr>
+<tr><td>Comprobante de pago (captura, ticket de terminal o foto del recibo firmado)</td><td>Transferencia, QR, terminal o efectivo</td></tr>
+<tr><td>«Verifiqué el depósito»</td><td>Transferencia o QR</td></tr>
 </table>
 <p class="txt">Las dos preguntas nuevas sirven para medir de dónde llegan las ventas y separar a quien agendó por redes o WhatsApp de quien llegó directo a la sucursal. «¿Cómo nos conoció?» es el mismo dato que preguntará la llamada de triaje: el asesor lo confirma.</p>
 
