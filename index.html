@@ -4,360 +4,552 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>MyVisaGo · Blueprint del sistema · 5 ciudades</title>
+<title>MyVisaGo · Blueprint del sistema</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--negro:#040404;--turq:#00C4BA;--blanco:#FFFFFF;--grafito:#2A2A2A;--gris:#9E9E9E}
+:root{--negro:#040404;--turq:#00C4BA;--blanco:#FFFFFF;--grafito:#2A2A2A;--gris:#9E9E9E;--nar:#ffb871;--azul:#9cc0ff;--mor:#cda8ff}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--negro);color:var(--blanco);font-family:Montserrat,Poppins,Inter,Helvetica,Arial,sans-serif;line-height:1.6}
-.wrap{max-width:960px;margin:0 auto;padding:44px 20px 80px}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
 header .marca{font-size:40px;font-weight:700;color:var(--turq);letter-spacing:-0.5px;margin:0}
 header h1{font-size:24px;font-weight:600;margin:6px 0 8px}
-header p.sub{color:var(--gris);margin:0 0 18px;font-size:15px;max-width:720px}
-.aviso{border:1px solid var(--turq);border-radius:12px;padding:12px 16px;margin:0 0 24px;font-size:14px;color:#cfeeec;background:rgba(0,196,186,.07)}
-.ciudades{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
-.ciudades span{border:1px solid var(--grafito);border-radius:20px;padding:4px 12px;font-size:13px}
-.flujo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 26px;font-size:13px;color:var(--gris)}
-.flujo span.p{border:1px solid var(--grafito);border-radius:20px;padding:4px 12px;color:var(--blanco)}
-.leyenda{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
-.filtros button{font-family:inherit;font-size:13px;font-weight:500;background:transparent;color:var(--blanco);border:1px solid var(--grafito);border-radius:20px;padding:7px 14px;cursor:pointer}
-.filtros button:hover{border-color:var(--gris)}
-.filtros button.on{background:var(--turq);border-color:var(--turq);color:var(--negro)}
-.etapa{margin:0 0 34px}
-.etapa-h{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--grafito);padding:0 0 10px;margin:0 0 14px}
-.etapa-n{font-size:13px;font-weight:600;color:var(--negro);background:var(--turq);border-radius:20px;padding:2px 12px;white-space:nowrap}
-.etapa-t{font-size:20px;font-weight:600}
-.etapa-s{font-size:14px;color:var(--gris)}
-.paso{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:14px 16px;border:1px solid var(--grafito);border-radius:12px;margin:0 0 8px;background:#0b0b0b}
-.quien{font-size:12px;font-weight:600;padding:4px 8px;border-radius:8px;text-align:center;align-self:start}
+header p.sub{color:var(--gris);margin:0 0 18px;font-size:15px;max-width:780px}
+.aviso{border:1px solid var(--turq);border-radius:12px;padding:12px 16px;margin:0 0 20px;font-size:14px;color:#cfeeec;background:rgba(0,196,186,.07)}
+nav.ind{position:sticky;top:0;z-index:5;background:rgba(4,4,4,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--grafito);padding:10px 0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:6px}
+nav.ind a{font-size:12.5px;color:var(--blanco);text-decoration:none;border:1px solid var(--grafito);border-radius:20px;padding:4px 11px}
+nav.ind a:hover{border-color:var(--turq);color:var(--turq)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 26px}
+.kpi{border:1px solid var(--grafito);border-radius:12px;padding:12px 14px;background:#0b0b0b}
+.kpi b{display:block;font-size:24px;color:var(--turq);line-height:1.2}
+.kpi span{font-size:12.5px;color:var(--gris)}
+h2.sec{font-size:21px;font-weight:600;margin:52px 0 6px;border-bottom:1px solid var(--grafito);padding-bottom:10px;scroll-margin-top:70px}
+h3.sub{font-size:16px;font-weight:600;margin:24px 0 8px;color:var(--turq)}
+p.secsub{color:var(--gris);font-size:13.5px;margin:0 0 14px}
+p.txt{font-size:14px;color:#d6d6d6;margin:0 0 12px}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.quien{font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;white-space:nowrap}
 .q-hl{background:rgba(0,196,186,.15);color:var(--turq)}
-.q-bot{background:rgba(120,170,255,.15);color:#9cc0ff}
-.q-voz{background:rgba(200,150,255,.15);color:#cda8ff}
-.q-hu{background:rgba(255,166,77,.15);color:#ffb871}
+.q-bot{background:rgba(120,170,255,.15);color:var(--azul)}
+.q-voz{background:rgba(200,150,255,.15);color:var(--mor)}
+.q-hu{background:rgba(255,166,77,.15);color:var(--nar)}
 .q-cl{background:var(--grafito);color:#d6d6d6}
-.paso h3{font-size:15px;font-weight:600;margin:0 0 4px}
-.paso p{font-size:14px;color:#c9c9c9;margin:0}
-.tecnico{margin:9px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.tecnico span{font-size:11.5px;font-family:ui-monospace,Consolas,monospace;border-radius:6px;padding:3px 8px}
+.etapa{border:1px solid var(--grafito);border-radius:14px;margin:0 0 14px;background:#090909;overflow:hidden}
+.etapa summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:14px 16px;flex-wrap:wrap}
+.etapa summary::-webkit-details-marker{display:none}
+.etapa summary:after{content:"+";margin-left:auto;color:var(--gris);font-size:18px}
+.etapa[open] summary:after{content:"–"}
+.etapa-n{font-size:13px;font-weight:600;color:var(--negro);background:var(--turq);border-radius:20px;padding:2px 12px;white-space:nowrap}
+.etapa-t{font-size:17px;font-weight:600}
+.etapa-s{font-size:13px;color:var(--gris)}
+.cuerpo{padding:0 16px 14px}
+.paso{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid #1b1b1b}
+.paso h4{font-size:14.5px;font-weight:600;margin:0 0 3px}
+.paso p{font-size:13.5px;color:#c9c9c9;margin:0}
+.tec{margin:7px 0 0;display:flex;flex-wrap:wrap;gap:5px}
+.tec span{font-size:11.5px;font-family:ui-monospace,Consolas,monospace;border-radius:6px;padding:2px 7px}
 .t-f{background:rgba(0,196,186,.12);color:var(--turq);border:1px solid rgba(0,196,186,.35)}
 .t-p{background:rgba(255,255,255,.06);color:#ddd;border:1px solid var(--grafito)}
-h2.sec{font-size:20px;font-weight:600;margin:46px 0 6px;border-bottom:1px solid var(--grafito);padding-bottom:10px}
-p.secsub{color:var(--gris);font-size:13.5px;margin:0 0 14px}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 10px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--grafito);vertical-align:top}
-th{color:var(--turq);font-weight:600;font-size:13px}
-td.n{white-space:nowrap}
-td.cod{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--turq);white-space:nowrap}
-td.pl{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#ddd}
-.pill{font-size:11.5px;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.t-b{background:rgba(120,170,255,.10);color:var(--azul);border:1px solid rgba(120,170,255,.3)}
+.t-c{background:rgba(255,166,77,.10);color:var(--nar);border:1px solid rgba(255,166,77,.3)}
+.t-e{background:rgba(200,150,255,.10);color:var(--mor);border:1px solid rgba(200,150,255,.3)}
+.loop{color:var(--turq);font-weight:600}
+.fin{color:var(--nar);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 12px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--grafito);vertical-align:top}
+th{color:var(--turq);font-weight:600;font-size:12.5px}
+td.cod,code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--turq)}
+.pill{font-size:11px;border-radius:6px;padding:2px 7px;white-space:nowrap}
 .util{background:rgba(0,196,186,.12);color:var(--turq)}
-.mkt{background:rgba(255,166,77,.15);color:#ffb871}
+.mkt{background:rgba(255,166,77,.15);color:var(--nar)}
+.ok{background:rgba(0,196,186,.15);color:var(--turq)}
+.pend{background:rgba(255,166,77,.15);color:var(--nar)}
+.pausa{background:var(--grafito);color:#cfcfcf}
+.svgbox{border:1px solid var(--grafito);border-radius:14px;background:#070707;padding:10px;margin:0 0 16px}
+.svgbox svg{width:100%;height:auto;display:block}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:0 0 12px}
+.rc{border:1px solid var(--grafito);border-radius:12px;padding:12px 14px;background:#0b0b0b}
+.rc h4{margin:0 0 4px;font-size:15px}
+.rc p{margin:0 0 6px;font-size:13px;color:#c9c9c9}
+.rc ol{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#bdbdbd}
+.cols{columns:2 300px;column-gap:24px;font-size:13px;color:#d0d0d0}
+.cols p{margin:0 0 10px;break-inside:avoid}
+.cols b{color:var(--turq)}
+details.mas{border:1px solid var(--grafito);border-radius:12px;padding:10px 14px;margin:0 0 12px;background:#0a0a0a}
+details.mas summary{cursor:pointer;font-weight:600;font-size:14px}
+ul.lista{font-size:13.5px;color:#d0d0d0;padding-left:20px;margin:6px 0 12px}
+ul.lista li{margin:0 0 5px}
 footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var(--grafito);padding-top:16px}
-@media(max-width:600px){.paso{grid-template-columns:1fr;gap:8px}.quien{justify-self:start}.etapa-h{flex-wrap:wrap;gap:6px 12px}table{font-size:12.5px}th,td{padding:7px 6px}}
+@media(max-width:640px){.paso{grid-template-columns:1fr;gap:6px}table{font-size:12px}th,td{padding:6px 5px}.wrap{padding:28px 12px 60px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <p class="marca">MyVisaGo</p>
-<h1>Blueprint del sistema · Las 5 ciudades</h1>
-<p class="sub">El camino completo del cliente, desde que ve un reel hasta que liquida su servicio. En cada paso: quién lo hace, qué se envía, con qué automatización y con qué mensaje.</p>
+<h1>Blueprint del sistema · Etapas 1 a 6 · 5 ciudades y en línea</h1>
+<p class="sub">El camino completo del cliente dentro de High Level: qué pasa en cada etapa, qué automatización lo hace, qué mensaje sale y por qué línea, qué botón toca y quién lo atiende, qué datos se guardan y a dónde regresa cada persona cuando reagenda o se sale.</p>
 </header>
 
-<div class="aviso"><strong>Estado al 18 de noviembre:</strong> las etapas 1 a 6 ya están construidas en High Level y probadas con un contacto de prueba: los mensajes, los mini flujos por ciudad, la asignación por sucursal, la confirmación, el no-show, el reporte, la firma y la cobranza. Falta actualizar el bot, conectar el agente de voz de DAPTA y la pasarela de pago. Lo orgánico de las 5 ciudades entra aquí; la pauta actual no se toca.<br><br><strong>Al 17 de noviembre, en línea para todos:</strong> la consultoría en línea ya no es solo para Renovación. Vale para los cinco casos y para las 5 ciudades, por videollamada, y la atiende Erika. Se ofrece a quien vive donde no hay oficina, a quien no puede ir y a quien no llegó a su cita en la oficina; a quien vive cerca de una oficina nunca se le ofrece de entrada.<br><br><strong>Al 11 de noviembre:</strong> al cliente se le atiende en la red donde llegó y WhatsApp entra cuando ya agendó, por la línea de su ciudad. La confirmación se adelanta a dos días antes, para que quede un día de colchón y se pueda volver a llenar el lugar. Las llamadas las hace el agente de voz de DAPTA. Y entra un quinto caso, Expert, con su cita de pago.<br><br><strong>Un solo tablero de ventas, y cada sucursal ve solo lo suyo:</strong> en cuanto el cliente dice su ciudad, el lead queda asignado a esa sucursal. Morelia no ve los de Guadalajara, y ustedes ven todo en un mismo tablero.</div>
+<div class="aviso"><strong>Estado al 27 de noviembre de 2026:</strong> las etapas 1 a 6 están construidas, publicadas y probadas con el contacto de prueba en los <strong>7 recorridos</strong>. Esta semana se cerró el no-show con reagenda, los pagos (precio normal sin tasas ni meses, enlaces fijos de Mercado Pago, respuestas guardadas y recibo en español) y dos preguntas nuevas en el Reporte del asesor. Falta: la prueba de pago real, las líneas mexicanas del agente de voz, la auditoría final de punta a punta y encender el bot en Facebook, Instagram y TikTok.</div>
 
-<div class="ciudades"><span>Guadalajara</span><span>Morelia</span><span>Aguascalientes</span><span>León</span><span>Querétaro</span></div>
+<nav class="ind">
+<a href="#casos">Casos</a><a href="#recorrido">Recorrido</a><a href="#bucles">Bucles</a><a href="#recorridos">7 recorridos</a><a href="#prueba">Prueba final</a><a href="#flujos">Flujos</a><a href="#plantillas">Plantillas</a><a href="#reporte">Reporte</a><a href="#fragmentos">Respuestas guardadas</a><a href="#pagos">Pagos</a><a href="#datos">Campos y etiquetas</a><a href="#voz">Agente de voz</a><a href="#expert">Expert y en línea</a><a href="#reglas">Reglas</a><a href="#pendientes">Pendientes</a><a href="#capacitacion">Capacitación</a>
+</nav>
 
-<div class="flujo"><span class="p">Reel o anuncio</span>→<span class="p">Mensaje en su red</span>→<span class="p">Bot califica</span>→<span class="p">Agenda</span>→<span class="p">WhatsApp y llamada confirman</span>→<span class="p">Consultoría</span>→<span class="p">Liquida</span></div>
+<div class="kpis">
+<div class="kpi"><b>62</b><span>flujos en la cuenta (32 principales, 6 de respuesta, 19 mini flujos y 5 de prueba)</span></div>
+<div class="kpi"><b>23</b><span>plantillas de WhatsApp en uso</span></div>
+<div class="kpi"><b>7</b><span>líneas de WhatsApp (5 sucursales, en línea y general)</span></div>
+<div class="kpi"><b>104</b><span>campos del cliente</span></div>
+<div class="kpi"><b>79</b><span>etiquetas</span></div>
+<div class="kpi"><b>7 / 7</b><span>recorridos probados</span></div>
+</div>
 
-<div class="leyenda"><span class="quien q-hl">High Level</span><span class="quien q-bot">Bot de chat</span><span class="quien q-voz">Agente de voz</span><span class="quien q-hu">Asesor</span><span class="quien q-cl">Cliente</span></div>
-<div class="filtros" id="f"></div>
-<main id="bp"></main>
-
-<h2 class="sec">Los mensajes de WhatsApp</h2>
-<p class="secsub">Sirven igual para las 5 ciudades y el online: la dirección, el mapa y el enlace de la videollamada se llenan solos según la cita. Cada uno sale por la línea de la ciudad de la cita, y los de en línea por la línea en línea. <strong>20 ya están aprobados por Meta y funcionando.</strong> Meta decidió que 8 son de marketing (cuestan más y tienen un límite de envíos por persona); los demás son de utilidad. La guía de preparación es el único mensaje que tiene dos versiones, una para la oficina y otra para la videollamada, porque la imagen va dentro del mensaje. Los 3 de Expert (la cita, el comprobante de pago y el expediente) ya están aprobados.</p>
-<table>
-<tr><th>Mensaje</th><th>Tipo</th><th>Cuándo sale</th><th>Flujo</th></tr>
-<tr><td class="pl">vg_confirmacion_cita</td><td><span class="pill util">Utilidad</span></td><td>Al agendar y al cambiar de fecha: día, hora, dirección y mapa</td><td class="cod">VG·03</td></tr>
-<tr><td class="pl">vg_material_preparacion_sucursal</td><td><span class="pill mkt">Marketing</span></td><td>5 minutos después: la guía de preparación en imagen, dentro del mismo mensaje, para que llegue preparado a la oficina</td><td class="cod">VG·03</td></tr>
-<tr><td class="pl">vg_material_preparacion_en_linea</td><td><span class="pill mkt">Marketing</span></td><td>Lo mismo para la cita en línea: cómo prepararse para la videollamada (conexión, batería, lugar tranquilo, documentos a la mano)</td><td class="cod">VG·03</td></tr>
-<tr><td class="pl">vg_confirma_asistencia</td><td><span class="pill util">Utilidad</span></td><td>6 pm de dos días antes, a quien no contestó la llamada. Le da hasta las 8 am del día siguiente</td><td class="cod">VG·06</td></tr>
-<tr><td class="pl">vg_cita_confirmada</td><td><span class="pill util">Utilidad</span></td><td>Cuando confirma por llamada que viene</td><td class="cod">VG·30</td></tr>
-<tr><td class="pl">vg_cambio_horario</td><td><span class="pill mkt">Marketing</span></td><td>Cuando pide cambiar de día, para que elija otro horario</td><td class="cod">VG·30</td></tr>
-<tr><td class="pl">vg_cita_cancelada</td><td><span class="pill util">Utilidad</span></td><td>Cuando cancela por llamada: se libera su lugar y queda la puerta abierta</td><td class="cod">VG·30</td></tr>
-<tr><td class="pl">vg_cita_liberada_con_opcion</td><td><span class="pill mkt">Marketing</span></td><td>8 am del día anterior a su cita, a quien nunca respondió: se libera su lugar</td><td class="cod">VG·08</td></tr>
-<tr><td class="pl">vg_recordatorio_manana</td><td><span class="pill util">Utilidad</span></td><td>8 am del día anterior, a quien confirmó o mostró interés</td><td class="cod">VG·08</td></tr>
-<tr><td class="pl">vg_recordatorio_dia_cita</td><td><span class="pill util">Utilidad</span></td><td>8 am del día de la cita, con el botón "Ya llegué"</td><td class="cod">VG·08</td></tr>
-<tr><td class="pl">vg_no_asistio</td><td><span class="pill mkt">Marketing</span></td><td>Cuando no llegó a su cita en línea, para ofrecerle otro horario</td><td class="cod">VG·10</td></tr>
-<tr><td class="pl">vg_no_asistio_opcion_online</td><td><span class="pill mkt">Marketing</span></td><td>Cuando no llegó a su cita en la oficina, cualquier caso: además de otro horario, se le ofrece en línea</td><td class="cod">VG·10</td></tr>
-<tr><td class="pl">vg_seguimiento_asesoria</td><td><span class="pill util">Utilidad</span></td><td>3 horas después de su cita: cómo le fue y si quedó alguna duda</td><td class="cod">VG·13</td></tr>
-<tr><td class="pl">vg_recordatorio_saldo</td><td><span class="pill util">Utilidad</span></td><td>Cuando tiene saldo pendiente, para la cobranza</td><td class="cod">VG·28</td></tr>
-<tr><td class="pl">vg_felicitacion_liquidacion</td><td><span class="pill util">Utilidad</span></td><td>Al liquidar: felicitación y confirmación de que recibió todo</td><td class="cod">VG·11</td></tr>
-<tr><td class="pl">vg_confirmacion_online</td><td><span class="pill util">Utilidad</span></td><td>Al agendar en línea, cualquier caso: fecha, hora y el enlace de su videollamada</td><td class="cod">VG·03</td></tr>
-<tr><td class="pl">vg_cita_confirmada_online</td><td><span class="pill util">Utilidad</span></td><td>Cuando confirma por llamada su cita en línea</td><td class="cod">VG·30</td></tr>
-<tr><td class="pl">vg_recordatorio_online</td><td><span class="pill util">Utilidad</span></td><td>Un día antes y el día de la cita, en línea, con el enlace de su videollamada</td><td class="cod">VG·08</td></tr>
-<tr><td class="pl">vg_retomar_cita</td><td><span class="pill mkt">Marketing</span></td><td>24 horas después de calificar, al que dejó su teléfono y no agendó. Sale por la línea general</td><td class="cod">VG·02</td></tr>
-<tr><td class="pl">vg_ultimo_intento</td><td><span class="pill mkt">Marketing</span></td><td>Al día 7, última invitación antes de dejarlo en paz. Sale por la línea general</td><td class="cod">VG·02</td></tr>
-<tr><td class="pl">vg_expert_cita</td><td><span class="pill util">Utilidad</span></td><td>Expert, al agendar: cita confirmada con lugar (o el enlace de la videollamada) y el aviso de que el diagnóstico de $1,500 se paga al empezar</td><td class="cod">VG·03</td></tr>
-<tr><td class="pl">vg_pago_recibido</td><td><span class="pill util">Utilidad</span></td><td>Su comprobante: «recibimos tu pago de $X por tal concepto». Sale con cada pago que registra el asesor, Expert incluido</td><td class="cod">VG·12</td></tr>
-<tr><td class="pl">vg_expert_expediente</td><td><span class="pill mkt">Marketing</span></td><td>Expert, cuando su expediente está listo, para que su asesor le llame</td><td class="cod">VG·33</td></tr>
-</table>
-
-<h2 class="sec">Las automatizaciones</h2>
-<p class="secsub">Cada una se dispara sola. Nadie tiene que acordarse de mandar nada.</p>
-<table>
-<tr><th>Flujo</th><th>Arranca cuando</th><th>Qué hace</th></tr>
-<tr><td class="cod">VG·34</td><td>El bot sabe su ciudad</td><td>Asigna el lead a esa sucursal. Desde ese momento solo esa sucursal lo ve. Si después agenda en otra ciudad, lo reasigna solo</td></tr>
-<tr><td class="cod">VG·00</td><td>Se agenda una cita</td><td>Según el calendario, confirma su sucursal y carga la dirección y el mapa de esa oficina, o la modalidad en línea. También deja listo el lugar de firma de sus documentos</td></tr>
-<tr><td class="cod">VG·01</td><td>Llega el primer mensaje</td><td>Crea el contacto, guarda de qué red y anuncio vino y abre su tarjeta</td></tr>
-<tr><td class="cod">VG·26</td><td>El bot termina de calificar</td><td>Mueve la tarjeta a la columna de su caso</td></tr>
-<tr><td class="cod">VG·03</td><td>Agenda o cambia su cita</td><td>Manda la confirmación y, 5 minutos después, la guía de preparación: la de oficina o la de videollamada</td></tr>
-<tr><td class="cod">VG·04</td><td>5 minutos después de agendar</td><td>Lanza la primera llamada del agente de voz, igual que a todos</td></tr>
-<tr><td class="cod">VG·30</td><td>Termina esa llamada</td><td>Según lo que haya dicho: confirma, cambia la fecha o cancela. Si cambia o cancela, su tarjeta regresa a su caso</td></tr>
-<tr><td class="cod">VG·06</td><td>Dos días antes, 10 am</td><td>Segunda llamada; si no contesta, WhatsApp a las 6 pm</td></tr>
-<tr><td class="cod">VG·08</td><td>Un día antes, 8 am</td><td>Recordatorio al comprometido, o libera el lugar del que nunca respondió. El día de la cita le manda el botón "Ya llegué"</td></tr>
-<tr><td class="cod">VG·09</td><td>Escanea el QR o toca "Ya llegué"</td><td>Registra su asistencia, avisa al asesor y manda el dato a Meta</td></tr>
-<tr><td class="cod">VG·10</td><td>No llegó a su cita</td><td>Lo llama el agente de voz, le pregunta qué pasó y le ofrece otro horario. Si su cita era en la oficina, también se le ofrece en línea</td></tr>
-<tr><td class="cod">VG·12</td><td>El asesor manda su reporte</td><td>Registra el resultado y el pago, y actualiza su tarjeta</td></tr>
-<tr><td class="cod">VG·11</td><td>Deja anticipo o liquida</td><td>Manda a firmar el documento que toca y cierra la venta</td></tr>
-<tr><td class="cod">VG·28</td><td>Llega la fecha en que se comprometió a pagar</td><td>Le recuerda ese mismo día y sigue hasta que liquide</td></tr>
-<tr><td class="cod">VG·29</td><td>30 días sin pagar ni responder</td><td>Lo marca como trunco, con todo su historial</td></tr>
-<tr><td class="cod">VG·13</td><td>3 horas después de su cita</td><td>Le pregunta cómo le fue y detecta ventas sin reportar</td></tr>
-<tr><td class="cod">VG·02</td><td>Calificó pero no agendó</td><td>Si dejó teléfono, lo invita a las 24 horas y otra vez al día 7. Si no, un solo seguimiento en su chat. A Expert no</td></tr>
-<tr><td class="cod">VG·14</td><td>Asistió y no hay reporte</td><td>Le recuerda al asesor que falta su reporte</td></tr>
-<tr><td class="cod">VG·33</td><td>Un Expert pagó su diagnóstico</td><td>A los 3 días de pagar su diagnóstico, si no se ha entregado su expediente, le crea una tarea a su asesor. Cuando el asesor lo marca como entregado, al cliente le llega el aviso de que está listo</td></tr>
-<tr><td class="cod">VG·35</td><td>Alguien llama sin tener cita</td><td>Si quiere agendar o pide una persona, le deja la tarea a su asesor para que le llame</td></tr>
-<tr><td class="cod">VG·31</td><td>Legal registra la fecha definitiva</td><td>Le avisa al cliente solo esa fecha y lo invita a agendar su Check-in. Es de la segunda etapa</td></tr>
-</table>
-
-<h2 class="sec">Los datos que guarda cada cliente</h2>
-<p class="secsub">Todo lo que pasa queda escrito en su ficha. Con esto se sabe de dónde vino cada cliente que pagó y qué lo hizo comprar.</p>
-<table>
-<tr><th>Grupo</th><th>Qué se guarda</th></tr>
-<tr><td class="n">Origen</td><td>Red por la que llegó, reel o anuncio de origen, landing que se le mandó y cómo agendó (landing o chat)</td></tr>
-<tr><td class="n">Su caso</td><td>Caso (Renovación, Primera vez, Visa negada, Perdón o Expert), los 4 filtros, clasificación y, si es Expert, el tipo de trámite</td></tr>
-<tr><td class="n">Su cita</td><td>Sucursal, modalidad (oficina o en línea), dirección y mapa, fecha y hora, si confirmó, veces que reagendó y veces que no llegó</td></tr>
-<tr><td class="n">Las llamadas</td><td>Resultado, nivel de compromiso, resumen, grabación y duración</td></tr>
-<tr><td class="n">La venta</td><td>Asesor que atendió, resultado de la consultoría, paquete, estado de pago, monto, total abonado, medio de pago, fecha en que se comprometió a pagar y fecha de liquidación</td></tr>
-<tr><td class="n">Los documentos</td><td>Lugar de firma, aviso firmado, carta compromiso firmada y si confirmó haber recibido su comprobante</td></tr>
-</table>
-
-<h2 class="sec">Lo que se agrega</h2>
-<table>
-<tr><th>Pieza</th><th>Cuántas</th><th>Para qué</th></tr>
-<tr><td class="n">WhatsApp</td><td class="n">7</td><td>Una por ciudad, más la general y la de atención en línea. Así los recordatorios llegan con la lada de cada plaza. Las 7 ya están dadas de alta</td></tr>
-<tr><td class="n">Número de llamadas</td><td class="n">Por definir</td><td>La línea desde la que marca el agente de voz. Se define con DAPTA el jueves</td></tr>
-<tr><td class="n">Agentes de voz</td><td class="n">2 para arrancar</td><td>Uno mide el interés al agendar y otro confirma dos días antes, los mismos para las 5 ciudades. Los hace DAPTA. El que recupera al que no llegó y el que contesta llamadas entran después</td></tr>
-<tr><td class="n">Mini flujos de envío</td><td class="n">17</td><td>Cada mensaje sale por la línea de la ciudad de la cita. Un mini flujo por plantilla decide de cuál número sale</td></tr>
-<tr><td class="n">Bot de chat</td><td class="n">1</td><td>Pregunta la ciudad, califica, manda la landing y agenda, en la red donde llegó el cliente</td></tr>
-<tr><td class="n">Tablero de ventas</td><td class="n">1</td><td>MyVisaGo · Ventas, con una columna por cada caso y cada paso. Ya está armado en High Level</td></tr>
-<tr><td class="n">Usuarios</td><td class="n">6</td><td>Uno por sucursal y uno para el online. Cada uno ve solo los leads de su sucursal, desde el primer mensaje</td></tr>
-<tr><td class="n">Calendarios</td><td class="n">6</td><td>Uno por ciudad, con su horario y su cupo, más el online, para los cinco casos y nunca de entrada a quien vive cerca de una oficina</td></tr>
-</table>
-
-<h2 class="sec">Horarios y cupo por oficina</h2>
-<table>
-<tr><th>Oficina</th><th>Citas por hora</th><th>Lunes a viernes</th><th>Sábado</th><th>Última cita del sábado</th></tr>
-<tr><td>Guadalajara</td><td class="n">3</td><td class="n">9:30 – 18:00</td><td class="n">9:00 – 14:00</td><td class="n">13:00</td></tr>
-<tr><td>Morelia</td><td class="n">2</td><td class="n">9:00 – 18:00</td><td class="n">9:00 – 13:00</td><td class="n">12:00</td></tr>
-<tr><td>Aguascalientes</td><td class="n">1</td><td class="n">9:00 – 18:00</td><td class="n">9:00 – 13:00</td><td class="n">12:00</td></tr>
-<tr><td>León</td><td class="n">1</td><td class="n">9:00 – 18:00</td><td class="n">9:00 – 12:00</td><td class="n">11:00</td></tr>
-<tr><td>Querétaro</td><td class="n">1</td><td class="n">9:00 – 18:00</td><td class="n">9:00 – 13:00</td><td class="n">12:00</td></tr>
-<tr><td>En línea</td><td class="n">Por definir</td><td class="n">Por definir</td><td class="n">Por definir</td><td class="n">—</td></tr>
-</table>
-<p class="secsub">Citas de 1 hora y con 4 días de anticipación como máximo, porque las citas lejanas no llegan. De lunes a viernes las oficinas cierran a las 6, así que la última cita se agenda a las 5. Domingo cerrado, aunque el agente de voz sí llama ese día para confirmar las citas del martes. Las citas en línea las atiende Erika.</p>
-
-<h2 class="sec">El control de los pagos</h2>
-<p class="secsub">El dinero entra por dos puertas y cada pago se cuenta una sola vez. Ningún pago se da por bueno sin verificarlo en la cuenta de la empresa.</p>
-<table>
-<tr><th>Puerta</th><th>Cuándo</th><th>Quién lo registra</th></tr>
-<tr><td class="n">1 · El reporte del asesor</td><td>Efectivo, terminal, QR o transferencia, en la oficina o en línea</td><td>El asesor (en línea, Erika), después de verificar el depósito</td></tr>
-<tr><td class="n">2 · La pasarela de pago</td><td>Cuando se conecte: el cliente paga con un enlace de Mercado Pago y queda registrado solo</td><td>El sistema: suma el pago, manda el comprobante y le deja una tarea al asesor para llenar el reporte (sin monto)</td></tr>
-</table>
-<table>
-<tr><th>Paso (transferencia)</th><th>Qué pasa</th></tr>
-<tr><td class="n">1</td><td>El asesor manda los datos de transferencia y pide la captura del comprobante por el mismo chat</td></tr>
-<tr><td class="n">2</td><td>El asesor verifica en la cuenta que el dinero llegó. La captura sola no vale</td></tr>
-<tr><td class="n">3</td><td>Lo registra en su reporte con el monto y el medio. El sistema anota el pago y suma el total abonado</td></tr>
-<tr><td class="n">4</td><td>Al cliente le llega su comprobante: «recibimos tu pago de $X por tal concepto»</td></tr>
-</table>
-<p class="secsub">Mercado Pago es la opción recomendada para la pasarela: la mayoría ya tiene cuenta, paga en un clic y el dinero se libera en horas o días según se elija. Se conecta al final.</p>
-
-<h2 class="sec">La atención en línea</h2>
-<p class="secsub">Para los cinco casos y las 5 ciudades. La atiende Erika; si crece el volumen, se suman más asesores en línea. El objetivo sigue siendo que el cliente vaya a la oficina.</p>
-<table>
-<tr><th>Paso</th><th>Qué pasa</th><th>Pieza</th></tr>
-<tr><td class="n">Agenda</td><td>Se agenda en el calendario en línea. El cliente queda asignado a Erika y todo le llega por la línea en línea</td><td class="cod">VG·00 · VG·34</td></tr>
-<tr><td class="n">Confirmación</td><td>Le llega su confirmación con el enlace de su videollamada y, 5 minutos después, la guía para prepararse</td><td class="cod">VG·03</td></tr>
-<tr><td class="n">Recordatorios</td><td>Un día antes y el mismo día, con el enlace</td><td class="cod">VG·08</td></tr>
-<tr><td class="n">La cita</td><td>Al empezar la videollamada, Erika marca que asistió. No hay QR ni botón "Ya llegué"</td><td class="cod">VG·09</td></tr>
-<tr><td class="n">Pago</td><td>Va antes de la firma: por transferencia, y por la pasarela de pago cuando esté lista</td><td class="cod">VG·12</td></tr>
-<tr><td class="n">Firma</td><td>El aviso y la carta compromiso le llegan al correo y los firma desde su celular. Si no le llega, se le comparte el enlace por WhatsApp</td><td class="cod">VG·11</td></tr>
-<tr><td class="n">Consulado</td><td>La entrevista en el consulado sí es en persona</td><td class="cod">—</td></tr>
-</table>
-<p class="secsub">El enlace de la videollamada lo genera High Level al conectar el Google Calendar de cada calendario. Es el último paso, para que las pruebas no llenen los calendarios.</p>
-
-<h2 class="sec">El agente de voz</h2>
-<p class="secsub">Lo construye DAPTA y se llama Sofía. Habla español de México y las llamadas quedan grabadas. No vende ni asesora: confirma y mide. Lo que diga la persona queda escrito en el sistema, y a partir de ahí todo lo demás se dispara solo.</p>
-<table>
-<tr><th>Agente</th><th>Cuándo llama</th><th>Para qué</th><th>Dura</th></tr>
-<tr><td class="n">Sofía · Triaje</td><td>5 minutos después de agendar</td><td>Confirma que va a llegar, pregunta para cuándo quiere su visa y qué podría impedirle venir. Llama también a Expert</td><td class="n">menos de 2 min</td></tr>
-<tr><td class="n">Sofía · Confirmación</td><td>Dos días antes, 10 am</td><td>Si va, si quiere cambiarla o si ya no va</td><td class="n">menos de 1 min</td></tr>
-</table>
-<p class="secsub">Más adelante entran dos más: uno que llama al que no llegó, el mismo día, y uno que contesta cuando el cliente devuelve la llamada.</p>
-<table>
-<tr><th>Lo que contesta la persona</th><th>Qué pasa</th><th>Su tarjeta</th></tr>
-<tr><td>Sí voy</td><td>Le llega su confirmación por WhatsApp</td><td class="n">Confirmó</td></tr>
-<tr><td>Quiero cambiarla</td><td>Se libera el horario y el bot le ofrece otros</td><td class="n">Regresa a su caso</td></tr>
-<tr><td>Ya no voy</td><td>Se cancela y se le deja la puerta abierta</td><td class="n">Regresa a su caso</td></tr>
-<tr><td>Contesta con dudas</td><td>Queda anotado qué le preocupa; sigue el ciclo normal</td><td class="n">Sin cambio</td></tr>
-<tr><td>No contesta o buzón</td><td>Si era la llamada de confirmación, a las 6 pm le llega el WhatsApp con botones</td><td class="n">Sin cambio</td></tr>
-<tr><td>Pide una persona</td><td>Tarea para el asesor de su ciudad</td><td class="n">Sin cambio</td></tr>
-<tr><td>No me llamen</td><td>No se le vuelve a llamar; sigue por WhatsApp</td><td class="n">Sin cambio</td></tr>
-<tr><td>Busca otro trámite, no la visa de turista</td><td>Se le pasa a su asesor como posible Expert, para revisarlo antes de la cita</td><td class="n">Sin cambio</td></tr>
-</table>
-<p class="secsub">De cada llamada se guarda el nivel de compromiso, una nota de lo que dijo, la grabación y la duración. Eso es lo que permite saber a quién vale la pena insistirle. Si el agente se apaga, el sistema sigue funcionando con los mensajes de WhatsApp.</p>
-
-<h2 class="sec">Los cinco casos</h2>
-<p class="secsub">El bot receta uno solo, no presenta un menú. Los cuatro primeros son de visa de turista y su consultoría es gratis.</p>
+<!-- ============ CASOS ============ -->
+<h2 class="sec" id="casos">Los cinco casos</h2>
+<p class="secsub">El bot receta uno solo, no presenta un menú. Los cuatro primeros son de visa de turista y su Consultoría migratoria (30 minutos) es gratis.</p>
 <table>
 <tr><th>Caso</th><th>Quién entra</th><th>Qué recibe</th></tr>
-<tr><td class="n">Renovación</td><td>Visa vigente o vencida máximo 10 meses, obtenida siendo mayor de edad</td><td>Renovación Express, cita en 15 días, solo fotos y huellas</td></tr>
-<tr><td class="n">Primera vez</td><td>Nunca ha tenido, vencida hace más de 10 meses, o la sacó siendo menor de edad</td><td>Premium AXIS 360°, cita en menos de 120 días hábiles</td></tr>
-<tr><td class="n">Visa negada</td><td>Ya se la negaron, sin antecedentes</td><td>Premium AXIS 360°</td></tr>
-<tr><td class="n">Perdón</td><td>Estuvo ilegal, lo deportaron, trabajó allá o mintió en un trámite</td><td>Perdón AXIS Waiver, con abogado</td></tr>
-<tr><td class="n">Expert</td><td>Todo trámite de Estados Unidos que no es la visa de turista: inversionista, trabajo con empleador, estudios, residencia, ciudadanía, pasaporte americano</td><td>Lo atiende la división Expert. <strong>La cita cuesta $1,500 y se paga por adelantado.</strong> Si contrata, se le toma a cuenta completo. También puede ser en línea</td></tr>
+<tr><td>Renovación</td><td>Visa vigente o vencida máximo 10 meses, obtenida siendo mayor de edad</td><td>Renovación Express, $999: cita en 15 días desde el pago de derechos, solo fotos y huellas</td></tr>
+<tr><td>Primera vez</td><td>Nunca ha tenido, vencida hace más de 10 meses, o la sacó siendo menor de edad</td><td>Premium AXIS 360°, $4,999: cita en menos de 120 días hábiles</td></tr>
+<tr><td>Visa negada</td><td>Ya se la negaron, sin antecedentes</td><td>Premium AXIS 360°, $4,999</td></tr>
+<tr><td>Perdón</td><td>Estuvo ilegal, lo deportaron, trabajó allá o mintió en un trámite</td><td>Perdón AXIS Waiver, $9,999, con abogado</td></tr>
+<tr><td>Expert</td><td>Todo trámite de Estados Unidos que no es la visa de turista: inversionista, trabajo con empleador, estudios, residencia, ciudadanía, pasaporte americano</td><td>Diagnóstico de $1,500, completo; se toma a cuenta si contrata. También en línea</td></tr>
 </table>
-<h2 class="sec">La visa de trabajo: de descarte a venta</h2>
-<p class="secsub">Es la pregunta que más llega y la que hoy se pierde. La visa de trabajo no se tramita desde México: la inicia la empresa que va a contratar a la persona, allá. Como casi nadie tiene empleador, el bot deja de despedirlos y les ofrece lo que sí les sirve.</p>
+<p class="txt">Derechos consulares ($185 USD) aparte. No se devuelven honorarios. Promesas por escrito en la Carta compromiso: Renovación 15 días; Premium y Perdón 120 días hábiles, contados desde que se refleja el pago de derechos.</p>
+<h3 class="sub">La visa de trabajo: de descarte a venta</h3>
 <table>
 <tr><th>Lo que contesta</th><th>Qué hace el bot</th><th>En qué termina</th></tr>
-<tr><td class="n">No tiene empleador</td><td>Le explica cómo funciona y le ofrece la visa de turista para ir a entrevistas de trabajo y conseguir quién lo contrate</td><td>Vuelve a los 4 casos normales. Queda marcado para medir cuántos compraron así</td></tr>
-<tr><td class="n">Sí tiene empleador</td><td>Lo pasa a la división Expert</td><td>Cita de $1,500, que se paga al empezar</td></tr>
-<tr><td class="n">Va a entrevistas</td><td>Lo califica normal</td><td>Visa de turista</td></tr>
+<tr><td>No tiene empleador</td><td>Le explica que la visa de trabajo la inicia la empresa y le ofrece la de turista para ir a entrevistas</td><td>Vuelve a los 4 casos; queda marcado (<code>recuperado_de_trabajo</code>) para medir</td></tr>
+<tr><td>Sí tiene empleador</td><td>Lo pasa a Expert</td><td>Diagnóstico de $1,500</td></tr>
+<tr><td>Va a entrevistas</td><td>Lo califica normal</td><td>Visa de turista</td></tr>
 </table>
-<p class="secsub">Con la visa de turista se puede entrar a Estados Unidos a tener entrevistas de trabajo. Lo único que no se puede es trabajar, o sea recibir un pago.</p>
 
-<h2 class="sec">Cómo funciona una cita de Expert</h2>
+<!-- ============ RECORRIDO ============ -->
+<h2 class="sec" id="recorrido">El recorrido, etapa por etapa</h2>
+<p class="secsub">Toca cada etapa para abrirla. Etiquetas: <span class="pill t-f">flujo</span> <span class="pill t-p">plantilla</span> <span class="pill t-b">botón</span> <span class="pill t-c">campo</span> <span class="pill t-e">etiqueta</span>. La tarjeta del cliente la mueven los flujos, nunca el asesor a mano.</p>
+<div class="leyenda"><span class="quien q-hl">High Level</span><span class="quien q-bot">Bot de chat</span><span class="quien q-voz">Agente de voz</span><span class="quien q-hu">Asesor</span><span class="quien q-cl">Cliente</span></div>
+
+<details class="etapa" open><summary><span class="etapa-n">Etapa 1</span><span class="etapa-t">El lead escribe</span><span class="etapa-s">Tarjeta: Lead nuevo</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-cl">Cliente</span><div><h4>Ve un reel o anuncio y escribe</h4><p>Con la palabra «CITA» o la del reel, en Facebook, Instagram, TikTok o WhatsApp. Si comenta una publicación, le llega un mensaje directo o una respuesta con la invitación.</p><div class="tec"><span class="t-f">VG · Comentarios IG+FB → DM</span><span class="t-f">VG · Comentarios TikTok → CTA</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Registra de dónde llegó</h4><p>Un disparador por canal: guarda el canal y el reel, y crea la tarjeta en «Lead nuevo». Se publica cuando se enciendan las redes.</p><div class="tec"><span class="t-f">VG·01 (borrador)</span><span class="t-c">Canal de entrada</span><span class="t-c">Reel o anuncio de origen</span><span class="t-e">reel_*</span><span class="t-e">canal_*</span></div></div></div>
+</div></details>
+
+<details class="etapa"><summary><span class="etapa-n">Etapa 2</span><span class="etapa-t">El bot conversa: ciudad y caso</span><span class="etapa-s">Se asigna a la sucursal desde el primer mensaje</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-bot">Bot</span><div><h4>Pregunta ciudad, tipo de trámite y los 4 filtros</h4><p>Visa estatus, edad al tramitar, estancia ilegal y deportación. El bot solo llena datos; las decisiones las toman los flujos.</p><div class="tec"><span class="t-c">Sucursal</span><span class="t-c">Avatar</span><span class="t-c">Tipo de caso Expert</span><span class="t-c">Visa estatus</span><span class="t-c">Cuándo viaja</span><span class="t-c">Tiene pasaporte</span><span class="t-c">Dolor principal</span><span class="t-c">Objeción principal</span><span class="t-c">Aceptó el rango de precio</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Asigna al asesor de la sucursal</h4><p>Cada asesor solo ve a sus clientes. Si después agenda en otra ciudad, se reasigna solo. Si dice un trámite que no es de turista, queda como Expert.</p><div class="tec"><span class="t-f">VG·34 Asignar sucursal</span><span class="t-f">VG·39 Avatar Expert</span></div></div></div>
+</div></details>
+
+<details class="etapa"><summary><span class="etapa-n">Etapa 3</span><span class="etapa-t">Califica y agenda</span><span class="etapa-s">Aquí se separa Expert · Tarjeta: Calificado · caso → Agendó consultoría</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Completa la ficha y califica</h4><p>Si el bot no lo hizo, los flujos ponen la clasificación A/B/C, si puede ir a la oficina y el nivel de conciencia. Con la clasificación, la tarjeta pasa a «Calificado · su caso». Los D (exigen garantía o algo ilegal) se cierran sin liga.</p><div class="tec"><span class="t-f">VG·41 Completar ficha</span><span class="t-f">VG·42 Respaldo de oficina</span><span class="t-f">VG·26 Bot calificó</span><span class="t-e">bot_califico_ok</span><span class="t-e">lead_descalificado</span></div></div></div>
+<div class="paso"><span class="quien q-bot">Bot</span><div><h4>Manda la liga de su caso y, si hace falta, aparta en el chat</h4><p>Ocho landings con video: 4 casos, en sucursal o en línea. Si no quiere enlaces o no agenda, aparta él mismo (máximo 4 días) y pide el WhatsApp. A Expert le avisa los $1,500 antes de agendar.</p><div class="tec"><span class="t-c">Landing enviada</span><span class="t-c">Metodo de agenda</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Al apartar: sucursal, confirmación y guía</h4><p>Llena dirección, mapa, fecha y hora, y calcula el ciclo de confirmación. Mueve la tarjeta a «Agendó consultoría», manda la confirmación por la línea de su sucursal y 5 minutos después la guía con imagen (una sola vez).</p><div class="tec"><span class="t-f">VG·00 Sucursal</span><span class="t-f">VG·03 Agendó</span><span class="t-p">vg_confirmacion_cita</span><span class="t-p">vg_confirmacion_online</span><span class="t-p">vg_expert_cita</span><span class="t-p">vg_material_preparacion_sucursal / _en_linea</span><span class="t-b">Ahí estaré (abre el mapa)</span><span class="t-c">Ciclo de confirmación</span><span class="t-e">agendo</span><span class="t-e">lead_magnet_enviado</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Si califica y no agenda</h4><p>A las 24 horas y al día 7, por la línea general, le recuerda agendar. <span class="loop">«Quiero agendar» → el bot ofrece horarios</span>; <span class="fin">«Ahora no» o silencio → fin</span>.</p><div class="tec"><span class="t-f">VG·02 No agendó</span><span class="t-p">vg_retomar_cita</span><span class="t-p">vg_ultimo_intento</span><span class="t-b">Quiero agendar</span><span class="t-b">Tengo una duda</span><span class="t-b">Ahora no</span></div></div></div>
+</div></details>
+
+<details class="etapa"><summary><span class="etapa-n">Etapa 4</span><span class="etapa-t">Llamada de triaje, 5 minutos después</span><span class="etapa-s">Solo registra; no manda mensaje</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-voz">Agente de voz</span><div><h4>Sofía llama y mide la temperatura</h4><p>A los 5 minutos, a cualquier hora; si no contesta, reintenta a los 10 minutos y a la hora. Guarda el nivel de compromiso, el resumen y si dijo que sí va.</p><div class="tec"><span class="t-f">VG·04 Primera llamada</span><span class="t-f">VG·30 Resultado de la llamada</span><span class="t-c">Triaje: nivel de compromiso</span><span class="t-c">Llamada: resumen</span><span class="t-c">Resultado de llamada</span></div></div></div>
+<div class="paso"><span class="quien q-voz">Agente de voz</span><div><h4>Preguntas nuevas (por conectar en Dapta)</h4><p>¿De dónde nos conoció? · ¿Pudo ver el video y qué le pareció? · ¿Qué lo hizo confiar en MyVisaGo? Los campos ya existen; falta que el agente los escriba.</p><div class="tec"><span class="t-c">Cómo nos conoció</span><span class="t-c">Triaje: ¿vio el video?</span><span class="t-c">Triaje: qué le pareció el video</span><span class="t-c">Triaje: por qué confía en MyVisaGo</span></div></div></div>
+</div></details>
+
+<details class="etapa"><summary><span class="etapa-n">Etapa 5</span><span class="etapa-t">Segunda confirmación, dos días antes</span><span class="etapa-s">Llamada 10:00 · WhatsApp 18:00 · Tarjeta: Confirmó</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-voz">Agente de voz</span><div><h4>Llamada de confirmación a las 10:00</h4><p>Solo en el ciclo completo (cita a 3 o 4 días). Si confirma: <code>vg_cita_confirmada</code>. Si pide cambio o cancela, actúa igual que los botones.</p><div class="tec"><span class="t-f">VG·06</span><span class="t-f">VG·30</span><span class="t-p">vg_cita_confirmada / _online</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>A quien no confirmó, WhatsApp a las 18:00</h4><p>Con hora límite: las 8:00 del día siguiente.</p><div class="tec"><span class="t-p">vg_confirma_asistencia</span><span class="t-b">Sí voy</span><span class="t-b">Necesito cambiarla</span><span class="t-b">Ya no voy</span><span class="t-f">R06</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Qué hace cada respuesta</h4><p><b>Sí voy</b> → Confirmó. <span class="loop">Necesito cambiarla</span> → cancela, suma un cambio, regresa la tarjeta a Calificado y manda <code>vg_cambio_horario</code> (botón «Elegir nuevo horario» → bot). <span class="fin">Ya no voy</span> → cancela y manda <code>vg_cita_cancelada</code> (botón «Agendar otra fecha» → bot). A la tercera reagenda pasa a un asesor.</p><div class="tec"><span class="t-f">VG·E · Mover a Calificado</span><span class="t-e">confirmo</span><span class="t-e">reagendo</span><span class="t-e">cancelo</span><span class="t-c">Veces reagendó</span><span class="t-e">requiere_asesor_humano</span></div></div></div>
+</div></details>
+
+<details class="etapa"><summary><span class="etapa-n">Etapa 6</span><span class="etapa-t">Un día antes, 8:00</span><span class="etapa-s">Recordatorio o se libera el horario</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Confirmó, triaje Alto o Expert: recordatorio</h4><div class="tec"><span class="t-f">VG·08</span><span class="t-p">vg_recordatorio_manana</span><span class="t-p">vg_recordatorio_online</span><span class="t-b">Ahí estaré</span><span class="t-b">Necesito cambiarla</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Nunca respondió: se libera</h4><p>Cancela la cita, abre el horario y regresa la tarjeta a Calificado. Se libera el horario, no se castiga a la persona. <span class="loop">«Quiero otra cita» → el bot ofrece horarios</span>.</p><div class="tec"><span class="t-p">vg_cita_liberada_con_opcion</span><span class="t-b">Quiero otra cita</span><span class="t-e">cita_liberada</span></div></div></div>
+</div></details>
+
+<details class="etapa"><summary><span class="etapa-n">Etapa 7</span><span class="etapa-t">Día de la cita</span><span class="etapa-s">8:00 recordatorio · 1 h antes ficha al asesor</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Recordatorio del día y ficha al asesor</h4><p>Una hora antes, el asesor recibe la ficha: caso, dolor, objeción y triaje. Expert en línea: tarea a Erika «Cobra el diagnóstico ($1,500) antes de conectarte».</p><div class="tec"><span class="t-f">VG·08</span><span class="t-p">vg_recordatorio_dia_cita</span><span class="t-b">Ya llegué</span><span class="t-b">Necesito cambiarla</span></div></div></div>
+</div></details>
+
+<details class="etapa"><summary><span class="etapa-n">Etapa 8</span><span class="etapa-t">Llegada o no-show</span><span class="etapa-s">Tarjeta: Asistió a consultoría</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-cl">Cliente</span><div><h4>Llegó</h4><p>Escanea el QR de la mesa o toca «Ya llegué». En línea, Erika marca «Asistencia a la cita = Sí» o arrastra la tarjeta a «Asistió». El asesor recibe el aviso con el botón del Reporte, con el teléfono ya puesto.</p><div class="tec"><span class="t-f">VG·09 Registro de llegada</span><span class="t-e">asistio</span><span class="t-c">Registro de llegada</span><span class="t-c">Asistencia a la cita</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>No llegó (6:30 PM)</h4><p>Cancela la cita perdida y le ofrece volver. <span class="loop">Reagendar en oficina / Sí, reagendar / Prefiero en línea → el bot ofrece horarios</span>. <span class="fin">Ya no me interesa, silencio o segunda falta → fin</span>.</p><div class="tec"><span class="t-f">VG·10 No asistió</span><span class="t-f">R10</span><span class="t-p">vg_no_asistio_opcion_online</span><span class="t-p">vg_no_asistio</span><span class="t-b">Reagendar en oficina</span><span class="t-b">Prefiero en línea</span><span class="t-b">Ya no me interesa</span><span class="t-e">no_show</span><span class="t-e">nutricion_larga</span></div></div></div>
+</div></details>
+
+<details class="etapa"><summary><span class="etapa-n">Etapa 9</span><span class="etapa-t">Consultoría y Reporte del asesor</span><span class="etapa-s">El único registro del resultado y del dinero</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-hu">Asesor</span><div><h4>Consultoría y Reporte</h4><p>Receta un paquete (no presenta menú), cobra y llena el Reporte en 1 o 2 minutos. El precio se pone solo según el paquete.</p><div class="tec"><span class="t-f">VG·12 Reporte del asesor</span><span class="t-p">vg_pago_recibido</span><span class="t-c">Resultado de la cita</span><span class="t-c">Estado de pago</span><span class="t-c">Saldo pendiente</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Controles</h4><p>2 horas sin Reporte → tarea y alerta. 3 horas después, si no compró → cortesía con 3 botones. El valor de la tarjeta toma el precio del paquete.</p><div class="tec"><span class="t-f">VG·14</span><span class="t-f">VG·13</span><span class="t-f">R13</span><span class="t-f">VG·36</span><span class="t-p">vg_seguimiento_asesoria</span><span class="t-b">Ya inicié mi trámite</span><span class="t-b">Lo estoy pensando</span><span class="t-b">Tengo una duda</span><span class="t-e">revisar_silencio</span></div></div></div>
+</div></details>
+
+<details class="etapa"><summary><span class="etapa-n">Etapa 10</span><span class="etapa-t">Firma, cobranza y cierre</span><span class="etapa-s">Tarjeta: Abonando → Liquidado (Ganada)</span></summary><div class="cuerpo">
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Anticipo: firma del Aviso</h4><p>Le llega el Aviso por correo, desde su sucursal; se firma en la tablet o en su celular. Al firmar: «Abonando».</p><div class="tec"><span class="t-f">VG·11A</span><span class="t-f">VG·11C</span><span class="t-e">anticipo</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Cobranza</h4><p>Desde la fecha compromiso: recordatorios y tareas; a los 30 días sin pago ni respuesta, Trunco. Si cambia la fecha, la cobranza empieza de nuevo.</p><div class="tec"><span class="t-f">VG·28</span><span class="t-f">VG·28R</span><span class="t-f">R28</span><span class="t-f">VG·29 Trunco</span><span class="t-p">vg_recordatorio_saldo</span><span class="t-b">Ya pagué</span><span class="t-b">Voy a pasar a pagar</span><span class="t-b">Necesito más tiempo</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Liquidación: Carta compromiso y cierre</h4><p>Le llega la Carta compromiso (paquete, precio y plazo). Al firmar: Liquidado y Ganada, tarjeta en Trámite «Contratado», felicitación y evento de compra a Meta.</p><div class="tec"><span class="t-f">VG·11B</span><span class="t-f">VG·11C</span><span class="t-f">R11C</span><span class="t-p">vg_felicitacion_liquidacion</span><span class="t-b">Sí, ya los tengo</span><span class="t-b">Me falta algo</span><span class="t-b">Tengo una duda</span><span class="t-e">liquidado</span><span class="t-e">cliente</span></div></div></div>
+<div class="paso"><span class="quien q-hl">High Level</span><div><h4>Pago con enlace (Mercado Pago)</h4><p>Se registra solo: suma, saldo, comprobante y tarea para que el asesor llene el Reporte con «Pasarela».</p><div class="tec"><span class="t-f">VG·38 Pago por pasarela</span></div></div></div>
+</div></details>
+
+<!-- ============ BUCLES ============ -->
+<h2 class="sec" id="bucles">Los bucles: dónde regresa cada persona</h2>
+<p class="secsub">Todo bucle es una <b>cita nueva</b> y regresa a la <b>etapa 3</b>: el bot aparta otra vez y llega la confirmación de nuevo, ya sin guía. A la izquierda, los regresos; a la derecha, las salidas.</p>
+<div class="svgbox">
+<svg viewBox="0 0 940 1150" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat,Arial,sans-serif">
+<defs>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00C4BA"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6f6f6f"/></marker>
+<marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb871"/></marker>
+</defs>
+<!-- flechas principales -->
+<g stroke="#6f6f6f" stroke-width="2" fill="none" marker-end="url(#ag)">
+<line x1="480" y1="100" x2="480" y2="140"/><line x1="480" y1="212" x2="480" y2="252"/><line x1="480" y1="324" x2="480" y2="364"/><line x1="480" y1="436" x2="480" y2="476"/><line x1="480" y1="548" x2="480" y2="588"/><line x1="480" y1="660" x2="480" y2="700"/><line x1="480" y1="772" x2="480" y2="812"/><line x1="480" y1="884" x2="480" y2="924"/><line x1="480" y1="996" x2="480" y2="1036"/>
+</g>
+<!-- etapas -->
+<g fill="#0d0d0d" stroke="#2f2f2f" stroke-width="1.5">
+<rect x="330" y="30" width="300" height="70" rx="12"/><rect x="330" y="142" width="300" height="70" rx="12"/><rect x="330" y="254" width="300" height="70" rx="12" stroke="#00C4BA" stroke-width="2.5"/><rect x="330" y="366" width="300" height="70" rx="12"/><rect x="330" y="478" width="300" height="70" rx="12"/><rect x="330" y="590" width="300" height="70" rx="12"/><rect x="330" y="702" width="300" height="70" rx="12"/><rect x="330" y="814" width="300" height="70" rx="12"/><rect x="330" y="926" width="300" height="70" rx="12"/><rect x="330" y="1038" width="300" height="70" rx="12"/>
+</g>
+<g fill="#fff" font-size="15" font-weight="600" text-anchor="middle">
+<text x="480" y="60">1 · El lead escribe</text><text x="480" y="172">2 · Bot: ciudad y caso</text><text x="480" y="284">3 · Califica y agenda</text><text x="480" y="396">4 · Triaje (5 min)</text><text x="480" y="508">5 · Confirmación (2 días antes)</text><text x="480" y="620">6 · Un día antes (8:00)</text><text x="480" y="732">7 · Día de la cita</text><text x="480" y="844">8 · Llegada o no-show</text><text x="480" y="956">9 · Consultoría y Reporte</text><text x="480" y="1068">10 · Firma, cobro y cierre</text>
+</g>
+<g fill="#9E9E9E" font-size="11.5" text-anchor="middle">
+<text x="480" y="82">VG·01 · comentarios</text><text x="480" y="194">Bot · VG·34 · VG·39</text><text x="480" y="306">VG·41 · 42 · 26 · 00 · 03 · 02</text><text x="480" y="418">VG·04 · VG·30</text><text x="480" y="530">VG·06 · VG·30 · R06</text><text x="480" y="642">VG·08 · R06</text><text x="480" y="754">VG·08 · R06</text><text x="480" y="866">VG·09 · VG·10 · R10</text><text x="480" y="978">VG·12 · 13 · 14 · R13</text><text x="480" y="1090">VG·11A/B/C · 28 · 29 · 38</text>
+</g>
+<!-- regresos a la etapa 3 -->
+<g stroke="#00C4BA" stroke-width="2" fill="none">
+<polyline points="330,513 290,513 290,316 330,316" marker-end="url(#at)"/>
+<polyline points="330,625 260,625 260,304 330,304" marker-end="url(#at)"/>
+<polyline points="330,737 230,737 230,292 330,292" marker-end="url(#at)"/>
+<polyline points="330,849 200,849 200,280 330,280" marker-end="url(#at)"/>
+<polyline points="330,961 170,961 170,268 330,268" marker-end="url(#at)"/>
+</g>
+<g fill="#00C4BA" font-size="11.5" font-weight="600">
+<text x="10" y="505">Necesito cambiarla</text><text x="10" y="520">Agendar otra fecha</text>
+<text x="10" y="617">Quiero otra cita</text><text x="10" y="632">Necesito cambiarla</text>
+<text x="10" y="741">Necesito cambiarla</text>
+<text x="10" y="841">Reagendar en oficina</text><text x="10" y="856">Prefiero en línea</text>
+<text x="10" y="953">No compró,</text><text x="10" y="968">reagendó</text>
+</g>
+<text x="10" y="276" fill="#00C4BA" font-size="12" font-weight="700">↺ regresa aquí</text>
+<!-- salidas -->
+<g stroke="#ffb871" stroke-width="1.8" fill="none" marker-end="url(#an)">
+<line x1="630" y1="276" x2="676" y2="262"/><line x1="630" y1="302" x2="676" y2="316"/><line x1="630" y1="525" x2="676" y2="525"/><line x1="630" y1="625" x2="676" y2="625"/><line x1="630" y1="849" x2="676" y2="849"/><line x1="630" y1="961" x2="676" y2="961"/><line x1="630" y1="1060" x2="676" y2="1052"/><line x1="630" y1="1088" x2="676" y2="1096"/>
+</g>
+<g fill="#1a1208" stroke="#ffb871" stroke-width="1.2">
+<rect x="680" y="246" width="250" height="32" rx="16"/><rect x="680" y="300" width="250" height="32" rx="16"/><rect x="680" y="509" width="250" height="32" rx="16"/><rect x="680" y="609" width="250" height="32" rx="16"/><rect x="680" y="833" width="250" height="32" rx="16"/><rect x="680" y="945" width="250" height="32" rx="16"/><rect x="680" y="1080" width="250" height="32" rx="16"/>
+</g>
+<rect x="680" y="1036" width="250" height="32" rx="16" fill="#06201e" stroke="#00C4BA" stroke-width="1.2"/>
+<g fill="#ffb871" font-size="11.5" font-weight="600">
+<text x="694" y="266">FIN · D (no califica)</text><text x="694" y="320">FIN · no agendó (VG·02, día 7)</text><text x="694" y="529">FIN · Ya no voy</text><text x="694" y="629">FIN · se libera sin respuesta</text><text x="694" y="853">FIN · Ya no me interesa / 2.ª falta</text><text x="694" y="965">FIN · lo va a pensar / perdido</text><text x="694" y="1100">FIN · Trunco (30 días sin pago)</text>
+</g>
+<text x="694" y="1056" fill="#00C4BA" font-size="12" font-weight="700">CLIENTE ✅ · liquidó y firmó</text>
+<text x="694" y="560" fill="#9E9E9E" font-size="10.5">(↺ si toca «Agendar otra fecha»)</text>
+<text x="694" y="660" fill="#9E9E9E" font-size="10.5">(↺ si toca «Quiero otra cita»)</text>
+<text x="694" y="352" fill="#9E9E9E" font-size="10.5">(↺ si toca «Quiero agendar»)</text>
+</svg>
+</div>
 <table>
-<tr><th>Paso</th><th>Qué pasa</th></tr>
-<tr><td class="n">1</td><td>El bot detecta que no es visa de turista y le explica el modelo: cada caso es distinto, no hay precios de lista</td></tr>
-<tr><td class="n">2</td><td>El bot le agenda una cita normal en el calendario de su ciudad, o en el calendario en línea si vive donde no hay oficina. Le llega su confirmación con el aviso de que el diagnóstico cuesta $1,500</td></tr>
-<tr><td class="n">3</td><td>Paga sus $1,500 al empezar: en la oficina, con el asesor; en línea, por transferencia antes de conectarse con Erika. El asesor lo registra en su reporte y al cliente le llega su comprobante</td></tr>
-<tr><td class="n">4</td><td>Tres días después, su asesor le entrega el diagnóstico que arma el equipo legal, con lo que puede hacer. Si se pasa el plazo sin entregarlo, el asesor recibe una tarea</td></tr>
-<tr><td class="n">5</td><td>Si decide hacer el trámite, los $1,500 se le toman a cuenta. Si no, el cobro se queda, porque el expediente ya se armó</td></tr>
+<tr><th>Salida</th><th>Dónde</th><th>Botón o acción</th><th>Qué hace el sistema</th><th>Regresa a</th></tr>
+<tr><td>Cambio de horario</td><td>Etapas 5, 6, 7</td><td>«Necesito cambiarla» (botón o llamada)</td><td>Cancela, suma un cambio, tarjeta a Calificado, <code>vg_cambio_horario</code></td><td class="loop">Etapa 3 con «Elegir nuevo horario»</td></tr>
+<tr><td>Cancela</td><td>Etapa 5</td><td>«Ya no voy»</td><td>Cancela, <code>cancelo</code>, <code>vg_cita_cancelada</code></td><td><span class="fin">Fin</span> o <span class="loop">etapa 3</span> con «Agendar otra fecha»</td></tr>
+<tr><td>Se libera</td><td>Etapa 6</td><td>Nunca respondió</td><td>Cancela, abre el horario, <code>vg_cita_liberada_con_opcion</code></td><td><span class="fin">Fin</span> o <span class="loop">etapa 3</span> con «Quiero otra cita»</td></tr>
+<tr><td>No asistió</td><td>Etapa 8</td><td>«Reagendar en oficina» / «Sí, reagendar»</td><td>Cancela la cita perdida, suma un cambio</td><td class="loop">Etapa 3, misma sucursal</td></tr>
+<tr><td>No asistió → en línea</td><td>Etapa 8</td><td>«Prefiero en línea»</td><td>El bot ofrece el calendario Online</td><td class="loop">Etapa 3, con Erika por la línea en línea</td></tr>
+<tr><td>No compró, reagendó</td><td>Etapa 9</td><td>Reporte</td><td>Tarjeta a Agendó consultoría</td><td class="loop">Etapa 3, sin guía</td></tr>
+<tr><td>No agendó</td><td>Etapa 3</td><td>«Quiero agendar» (24 h o día 7)</td><td>El bot ofrece horarios</td><td class="loop">Etapa 3</td></tr>
+<tr><td>Más tiempo para pagar</td><td>Etapa 10</td><td>«Necesito más tiempo»</td><td>Tarea; el asesor cambia la fecha y la cobranza reinicia</td><td class="loop">Cobranza</td></tr>
+<tr><td>Tercera reagenda</td><td>Etapas 5 a 8</td><td>Cualquier cambio</td><td>Pasa a un asesor (tarea); ya no sale la plantilla</td><td>Asesor</td></tr>
+<tr><td>No quiere seguir</td><td>3, 5, 6, 8, 9</td><td>«Ahora no», «Ya no me interesa», silencio</td><td><code>nutricion_larga</code> (la nutrición es fase 2)</td><td class="fin">Fin</td></tr>
 </table>
-
-<h2 class="sec">Cómo se filtra el no-show</h2>
+<p class="txt"><b>Ciclo de confirmación</b> (según cuántos días faltan al agendar): <b>Completo</b> (3–4 días): llamada 10:00 → 18:00 → 8:00 decide · <b>Recortado</b> (2 días, antes de las 6 PM): 18:00 → 8:00 decide · <b>Mínimo</b> (mañana u hoy): solo el recordatorio del día; nunca se libera. El triaje no se repite al reagendar.</p>
+<h3 class="sub">Cómo se filtra el no-show</h3>
 <table>
 <tr><th>Cuándo</th><th>Qué pasa</th><th>Pieza</th></tr>
-<tr><td class="n">Al agendar</td><td>Le llega su confirmación con un botón para comprometerse</td><td class="cod">VG·03</td></tr>
-<tr><td class="n">5 minutos después</td><td>Agente de triaje: lo llama y mide qué tan seguro va. La guía le llega por WhatsApp</td><td class="cod">VG·04</td></tr>
-<tr><td class="n">Dos días antes, 10 am</td><td>Agente de confirmación: segunda llamada para confirmar</td><td class="cod">VG·06</td></tr>
-<tr><td class="n">Dos días antes, 6 pm</td><td>A quien no contestó, WhatsApp con botones y hora límite</td><td class="cod">VG·06</td></tr>
-<tr><td class="n">Un día antes, 8 am</td><td>Si confirmó o mostró interés, recordatorio. Si nunca respondió, se libera su lugar y queda un día completo para alguien que sí quiera venir</td><td class="cod">VG·08</td></tr>
-<tr><td class="n">El día, 8 am</td><td>A quien sigue en pie, su recordatorio con el botón "Ya llegué"</td><td class="cod">VG·08</td></tr>
-<tr><td class="n">Si no llegó</td><td>Agente de no asistió: lo llama ese mismo día, le pregunta qué pasó y busca reagendarlo. Si su cita era en la oficina, también se le ofrece en línea, en cualquier caso</td><td class="cod">VG·10</td></tr>
+<tr><td>Al agendar</td><td>Confirmación con la dirección y el mapa</td><td>VG·03</td></tr>
+<tr><td>5 minutos después</td><td>Llamada de triaje: mide qué tan seguro va. La guía le llega por WhatsApp</td><td>VG·04</td></tr>
+<tr><td>Dos días antes, 10:00</td><td>Llamada de confirmación</td><td>VG·06</td></tr>
+<tr><td>Dos días antes, 18:00</td><td>A quien no contestó, WhatsApp con botones y hora límite</td><td>VG·06</td></tr>
+<tr><td>Un día antes, 8:00</td><td>Si confirmó o mostró interés, recordatorio. Si nunca respondió, se libera su lugar y queda un día completo para alguien que sí quiera venir</td><td>VG·08</td></tr>
+<tr><td>El día, 8:00</td><td>Recordatorio con «Ya llegué»; una hora antes, la ficha al asesor</td><td>VG·08</td></tr>
+<tr><td>6:30 PM sin llegar</td><td>Se cancela la cita perdida y se le ofrece volver (oficina o en línea)</td><td>VG·10</td></tr>
 </table>
-<p class="secsub">El cuarto agente no va en este orden: entra cuando el cliente llama con dudas. Quien agenda para hoy o para mañana solo recibe la llamada de los 5 minutos y su lugar no se libera solo, porque no tuvo oportunidad de responder. Si alguien llega aunque se le haya liberado el lugar, se le atiende si hay espacio. A las dos semanas se revisan los números y se ajusta la regla.</p>
 
-<footer>MyVisaGo · Sistema de venta en High Level · 5 ciudades · Actualizado el 18 de noviembre de 2026 (Expert y pagos)</footer>
+<!-- ============ 7 RECORRIDOS ============ -->
+<h2 class="sec" id="recorridos">Los 7 recorridos probados</h2>
+<p class="secsub">Con 7 recorridos de punta a punta se cubren las 3 bifurcaciones, las 2 salidas tempranas y todos los bucles. Del 2 al 5 se encadenan: el botón con que termina uno aparta la cita del siguiente.</p>
+<div class="rgrid">
+<div class="rc"><h4>R1 · Camino feliz <span class="pill ok">✅ 22 nov</span></h4><p>Anticipo → cobranza → liquida.</p><ol><li>Llega y el asesor reporta anticipo por transferencia con captura.</li><li>Aviso por correo y firma en la tablet → Abonando.</li><li>Cobranza: toca los 3 botones; nueva fecha reinicia.</li><li>Abono del saldo → Liquidado → Carta → cliente, Trámite, felicitación.</li><li>El bot ya no contesta a un cliente.</li></ol></div>
+<div class="rc"><h4>R2 · Cancela por llamada <span class="pill ok">✅ 23 nov</span></h4><p>Ciclo completo → «ya no voy» en la llamada de las 10:00.</p><ol><li>Confirmación + guía con imagen.</li><li>Triaje: sí voy (no manda plantilla).</li><li>Llamada de confirmación: ya no voy → cancela, tarjeta a Calificado, <code>vg_cita_cancelada</code>.</li><li>«Agendar otra fecha» → el bot aparta a 2 días → R3.</li></ol></div>
+<div class="rc"><h4>R3 · Silencio y liberación <span class="pill ok">✅ 23 nov</span></h4><p>Ciclo recortado, sin contestar nada.</p><ol><li>18:00 <code>vg_confirma_asistencia</code> sin tocar.</li><li>8:00 se libera: cita cancelada, horario libre.</li><li>«Quiero otra cita» → aparta → luego «Ya no voy» por botón → «Agendar otra fecha» → R4.</li></ol><p><span class="pill pend">Falta</span> «Ya no voy» por el botón de las 18:00.</p></div>
+<div class="rc"><h4>R4 · Pide cambio por llamada <span class="pill ok">✅ 23 nov</span></h4><p>Ciclo completo → «necesito cambiarla».</p><ol><li>Toca «Ahí estaré» → Confirmó.</li><li>Llamada: necesito cambiarla → cancela, +1 cambio, <code>vg_cambio_horario</code>.</li><li>«Elegir nuevo horario» → aparta para mañana → R5.</li></ol></div>
+<div class="rc"><h4>R5 · No llega → en línea <span class="pill ok">✅ 27 nov</span></h4><p>Ciclo mínimo → no-show → en línea → lo va a pensar.</p><ol><li>Recordatorio del día y ficha al asesor; no llega.</li><li>6:30 PM: cita perdida cancelada, <code>vg_no_asistio_opcion_online</code>.</li><li>«Prefiero en línea» → el bot aparta en el calendario Online con Erika.</li><li>Asiste en línea → Reporte «lo va a pensar» → cortesía 3 h.</li></ol><p><span class="pill pend">Falta</span> «Reagendar en oficina» por el flujo real.</p></div>
+<div class="rc"><h4>R6 · Expert <span class="pill ok">✅ 24 nov</span></h4><p>Oficina y en línea; contrata y no contrata.</p><ol><li>El bot detecta Expert y avisa los $1,500 antes de agendar.</li><li><code>vg_expert_cita</code>; en línea, tarea de cobro a Erika antes de conectarse.</li><li>Reporte «Expert: pagó su diagnóstico» → Aviso → expediente a los 3 días → botones Hoy/Mañana/Duda.</li><li>Si contrata: venta nueva con los $1,500 a cuenta.</li></ol><p><span class="pill pend">Falta</span> pago por pasarela.</p></div>
+<div class="rc"><h4>R7 · Sin cita <span class="pill ok">✅ 25 nov</span></h4><p>No califica (D) y no agendó.</p><ol><li>D: pide garantía → el bot cierra, sin plantillas.</li><li>No agendó: 24 h <code>vg_retomar_cita</code> → «Quiero agendar» → el bot ofrece horarios.</li><li>«Tengo una duda» → el bot contesta.</li></ol><p><span class="pill pend">Falta</span> respuesta del bot a «Ahora no» (menor).</p></div>
 </div>
-<script>
-var W={hl:['High Level','q-hl'],bot:['Bot de chat','q-bot'],voz:['Agente de voz','q-voz'],hu:['Asesor','q-hu'],cl:['Cliente','q-cl']};
-var S=[
-['1','Llega el lead','Del reel al mensaje',[
-['cl','Ve un reel o anuncio y escribe','Llega por mensaje directo de Facebook, Instagram o TikTok, o por WhatsApp. Se le atiende en la red donde llegó, sin pasarlo a otro chat.',[]],
-['hl','Se crea el contacto y se abre su tarjeta','Queda registrado de qué red y de qué anuncio vino. Sirve para saber qué contenido trae clientes que pagan.',[['f','VG·01'],['p','Etapa: Lead nuevo']]]]],
-['2','El bot califica','Solo agenda quien sí es candidato',[
-['bot','Pregunta la ciudad','Atiende las 5. Con eso ya sabe a qué oficina y a qué calendario mandarlo.',[['p','Campo: Sucursal']]],
-['hl','El lead queda asignado a su sucursal','Desde ese momento solo esa sucursal lo ve, y ustedes ven todo. Si vive donde no hay oficina, queda sin asignar hasta que agende.',[['f','VG·34']]],
-['bot','Pregunta si es visa de turista u otro trámite','Lo que no es visa de turista pasa a MyVisaGo Expert, donde la cita cuesta $1,500. Si pide visa de trabajo, antes pregunta si ya tiene empleador: si no lo tiene, le ofrece la de turista para ir a entrevistas.',[['p','Avatar: Expert']]],
-['bot','Pregunta el caso y los 4 filtros','Visa vigente o vencida, edad al tramitar, estancia irregular y deportación. Renovación solo con visa vigente o máximo 10 meses vencida y obtenida de adulto; si la sacó siendo menor de edad, primera vez; antecedentes o presencia ilegal, perdón. Con eso receta una sola opción, no un menú.',[['p','Renovación · Primera vez · Visa negada · Perdón']]],
-['hl','Su tarjeta se mueve a su caso','Cada caso tiene su columna, así se ve en qué va cada quien.',[['f','VG·26']]]]],
-['3','Agenda','La cita queda en el calendario de su ciudad',[
-['bot','Le manda la landing de su caso','Es el camino principal: ahí ve el video, entiende su situación, elige primero su sucursal y luego su horario. De paso alimenta el píxel para la pauta.',[['p','Método: Landing']]],
-['bot','Si no quiere abrir enlaces','Le pregunta qué pasó, le manda el video de testimonio de alguien con su mismo caso y luego le ofrece horarios en el mismo chat.',[['p','Método: Chat']]],
-['bot','Al cliente caliente le ofrece lo más cercano','Si tiene prisa, le da el horario más próximo, incluso el mismo día.',[]],
-['bot','Si agendó en el chat, le pide su WhatsApp','"Para mandarte tu confirmación y la dirección." Sin teléfono no hay recordatorios, porque en Facebook e Instagram solo se le puede escribir 24 horas después de su último mensaje.',[['p','Campo: Teléfono']]],
-['bot','Si no puede ir a la oficina','En línea existe para los cinco casos, por videollamada, pero nunca se ofrece de entrada a quien vive cerca de una oficina: primero se le invita a la oficina y, si de verdad no puede, se agenda en línea. Si vive donde no hay oficina, se agenda en línea directo.',[['p','Calendario Online']]],
-['hl','Se confirma su oficina','Según el calendario donde agendó, se carga la dirección y el mapa, y el lugar de firma de sus documentos. Si agendó en otra ciudad, el lead pasa solo a esa sucursal. Si agendó en línea, pasa a Erika.',[['f','VG·00'],['f','VG·34']]],
-['hl','Si es Expert, su confirmación avisa del costo','Su cita es normal. En lugar de la confirmación gratuita y la guía, le llega una confirmación que le avisa que el diagnóstico cuesta $1,500 y se paga al empezar.',[['f','VG·03'],['p','vg_expert_cita']]],
-['hl','Confirmación inmediata','Desde aquí entra WhatsApp, por la línea de su ciudad. Fecha, hora, dirección de su oficina y botón de mapa. También le avisa que va a recibir una llamada.',[['f','VG·03'],['p','vg_confirmacion_cita']]]]],
-['4','Primera llamada','A los 5 minutos de agendar',[
-['voz','Sofía lo llama','Confirma que va a llegar, pregunta para cuándo quiere su visa y si algo le podría impedir venir. No vende ni asesora su caso.',[['f','VG·04'],['p','DAPTA']]],
-['voz','Mide qué tan comprometido está','Queda marcado como alto, medio o bajo. Eso define a quién vale la pena insistirle y a quién no.',[['f','VG·30']]],
-['hl','Le llega su guía de preparación','Una imagen dentro del mismo mensaje con lo que debe tener a la mano y los errores más comunes. Si su cita es en línea, además cómo prepararse para la videollamada. Llega preparado y valora más su cita.',[['f','VG·03'],['p','vg_material_preparacion_sucursal'],['p','vg_material_preparacion_en_linea']]]]],
-['5','Confirmación','Dos días antes',[
-['voz','Sofía llama otra vez, 10:00 am','Solo para saber si va, si quiere cambiarla o si ya no va. Dura menos de un minuto. También llama en domingo, así las citas del martes quedan confirmadas.',[['f','VG·06'],['p','DAPTA']]],
-['hl','Según lo que contestó','Si confirma, se le agradece; si quiere cambiar, se le mandan horarios; si cancela, se libera su lugar de inmediato.',[['p','vg_cita_confirmada'],['p','vg_cambio_horario'],['p','vg_cita_cancelada']]],
-['hl','6:00 pm, a quien no contestó','WhatsApp con tres botones. Se le avisa que, si no confirma antes de las 8 am del día siguiente, su cita se cancela.',[['p','vg_confirma_asistencia']]],
-['voz','Si el cliente llama','Si marca a cualquiera de las 7 líneas le contesta Sofía: confirma, cambia o cancela su cita, resuelve dudas y, si ya se sabe su caso, le dice el precio. Si quiere agendar o pide una persona, le avisa a su asesor para que le llame. Entra en la segunda fase de DAPTA.',[['f','VG·35'],['p','DAPTA']]]]],
-['6','Un día antes','Recordatorio o liberación',[
-['hl','8:00 am','Al que confirmó o mostró interés le llega su recordatorio con la hora y la dirección.',[['f','VG·08'],['p','vg_recordatorio_manana']]],
-['hl','Al que nunca respondió','Se le avisa que se liberó su lugar y se le deja la puerta abierta. Queda un día completo para que otro cliente ocupe ese horario.',[['f','VG·08'],['p','vg_cita_liberada_con_opcion']]]]],
-['7','Llegada','El pase de lista',[
-['hl','8:00 am del día de la cita','A quien sigue en pie le llega su recordatorio con la dirección y el botón "Ya llegué".',[['f','VG·08'],['p','vg_recordatorio_dia_cita']]],
-['cl','Escanea el QR de recepción o toca "Ya llegué"','Se abre WhatsApp con el mensaje listo; solo lo envía.',[]],
-['hl','Queda registrada su asistencia','Se le avisa al asesor que ya llegó, con su nombre, su caso y lo que le preocupa. También se le avisa a Meta que esta persona sí asistió.',[['f','VG·09']]],
-['hu','Si llegó sin escanear','El asesor lo marca como asistió desde su calendario.',[]],
-['voz','Si no llegó, lo llama el agente','Ese mismo día le pregunta qué pasó y busca reagendarlo. Si su cita era en la oficina, también se le ofrece en línea, en cualquier caso.',[['f','VG·10']]],
-['hl','También por WhatsApp','Le llega el mensaje con la opción de otro horario.',[['f','VG·10'],['p','vg_no_asistio'],['p','vg_no_asistio_opcion_online']]]]],
-['8','Consultoría','30 minutos, en la oficina o en línea',[
-['hu','El Asesor Migratorio atiende al cliente','Revisa su caso y le receta la opción que le corresponde. En el reporte queda anotado quién lo atendió.',[]],
-['hu','Reporta el resultado','Un formulario corto: si liquidó, si dejó anticipo, si lo va a pensar o si reagendó. De ahí se desprende todo lo demás.',[['f','VG·12']]],
-['hl','Si no compró','3 horas después se le pregunta cómo le fue, y queda registrado si el asesor no reportó.',[['f','VG·13'],['p','vg_seguimiento_asesoria']]],
-['hl','Si es Expert','Al pagar sus $1,500 le llega su comprobante. Tres días después su asesor le entrega el diagnóstico y le avisa que está listo. Si contrata su trámite, los $1,500 se le toman a cuenta.',[['f','VG·33'],['p','vg_pago_recibido'],['p','vg_expert_expediente']]]]],
-['9','Anticipo','Cuando deja algo a cuenta',[
-['cl','Paga una parte','Por transferencia, efectivo, terminal, QR o link de pago. Cada pago que registra el asesor le manda al cliente su comprobante por WhatsApp.',[['p','vg_pago_recibido']]],
-['hu','El asesor lo registra','En el Reporte del asesor, desde la computadora: cuánto dejó, para cuándo completa y el correo del cliente.',[['f','VG·12'],['p','Formulario: Reporte del asesor']]],
-['hl','Se genera su aviso de privacidad, ya lleno','Sale solo con sus datos. El asesor le pasa la tablet y firma ahí mismo; también le llega a su correo.',[['f','VG·11A'],['p','Plantilla: Aviso']]],
-['cl','Firma en la tablet','Al firmar, su tarjeta pasa a Abonando, con su saldo a la vista. La firma es la que mueve la tarjeta.',[['f','VG·11C']]],
-['hl','Mientras tenga saldo','El día que se comprometió a pagar le llega su recordatorio, y siguen hasta que liquide. Si pasan 30 días sin pagar ni responder, queda como trunco con su historial.',[['f','VG·28 · VG·29'],['p','vg_recordatorio_saldo']]]]],
-['10','Liquidación','Cuando termina de pagar',[
-['hu','El asesor registra el último pago','El saldo llega a cero.',[['f','VG·12']]],
-['hl','Se genera su carta compromiso, ya llena','Con su paquete, su monto y su plazo. La firma en la tablet; si no había firmado el aviso, firma los dos. Al firmar la carta, la venta queda cerrada y le llega su copia al correo.',[['f','VG·11B'],['f','VG·11C'],['p','Plantilla: Carta compromiso']]],
-['hl','Se le avisa a Meta qué compró este cliente','Segmentado por caso, para que la publicidad busque personas parecidas a quienes sí pagan.',[['f','VG·11']]],
-['hl','Mensaje de felicitación','Se le confirma que su trámite arranca y se verifica que recibió todo.',[['p','vg_felicitacion_liquidacion']]]]],
-['11','Trámite','Lo lleva el equipo de MyVisaGo',[
-['hu','Legal procesa el expediente','Pago de derechos y gestión de la cita.',[]],
-['hu','Legal registra la fecha definitiva','Llena un formulario corto con el teléfono del cliente y la fecha. No tiene que entrar al sistema.',[['p','Formulario: Fecha definitiva']]],
-['hl','Cuando ya hay fecha definitiva','Se le avisa al cliente solo esa fecha, la última, para que no se confunda con las tentativas.',[['f','VG·31'],['p','vg_fecha_definitiva']]]]],
-['12','Check-in','Una semana antes de su cita de huellas',[
-['hl','Se le invita a agendar su Check-in','Por WhatsApp, eligiendo horario según disponibilidad.',[]],
-['hu','Check-in presencial','Media hora, con una persona. Solo acomodo de documentos. Si no llega, no se reagenda.',[]]]]
-];
-var flt='all';
-function draw(){
- var r=document.getElementById('bp');r.innerHTML='';
- S.forEach(function(e){
-  var n=e[0],t=e[1],s=e[2],steps=e[3];
-  var v=steps.filter(function(x){return flt==='all'||x[0]===flt;});
-  if(!v.length)return;
-  var sec=document.createElement('section');sec.className='etapa';
-  sec.innerHTML='<div class="etapa-h"><span class="etapa-n">Etapa '+n+'</span><span class="etapa-t">'+t+'</span><span class="etapa-s">'+s+'</span></div>';
-  v.forEach(function(x){
-   var tags='';
-   if(x[3]&&x[3].length){
-    tags='<div class="tecnico">';
-    x[3].forEach(function(g){tags+='<span class="'+(g[0]==='f'?'t-f':'t-p')+'">'+g[1]+'</span>';});
-    tags+='</div>';}
-   var c=document.createElement('div');c.className='paso';
-   c.innerHTML='<span class="quien '+W[x[0]][1]+'">'+W[x[0]][0]+'</span><div><h3>'+x[1]+'</h3><p>'+x[2]+'</p>'+tags+'</div>';
-   sec.appendChild(c);});
-  r.appendChild(sec);});
-}
-var F=[['all','Todo'],['hl','Lo que hace el sistema'],['bot','Bot de chat'],['voz','Agente de voz'],['hu','Asesor'],['cl','Cliente']];
-var fb=document.getElementById('f');
-F.forEach(function(x){
- var b=document.createElement('button');b.textContent=x[1];
- if(x[0]===flt)b.className='on';
- b.onclick=function(){flt=x[0];for(var i=0;i<fb.children.length;i++)fb.children[i].className='';b.className='on';draw();};
- fb.appendChild(b);});
-draw();
-</script>
+
+<!-- ============ PRUEBA FINAL ============ -->
+<h2 class="sec" id="prueba">La prueba final de punta a punta</h2>
+<p class="secsub">Al terminar los pendientes se repite cada recorrido con todas sus variantes, ya con las líneas reales de Dapta y la pasarela. Debe salir sin ninguna falla.</p>
+<table>
+<tr><th>#</th><th>Un paso se palomea solo si…</th><th>Dónde se ve</th></tr>
+<tr><td>1</td><td>El flujo corre a su hora; ninguna espera se salta</td><td>Registros de ejecución</td></tr>
+<tr><td>2</td><td>Llega la plantilla correcta, por la línea de su sucursal, con nombre, fecha, hora y dirección bien escritos</td><td>WhatsApp</td></tr>
+<tr><td>3</td><td>Cada botón se toca y hace lo que dice; nunca dos respuestas</td><td>Ficha + WhatsApp</td></tr>
+<tr><td>4</td><td>La tarjeta queda en su etapa, con el asesor de su sucursal</td><td>Pipeline</td></tr>
+<tr><td>5</td><td>Avisos y tareas le llegan al asesor asignado</td><td>Campana, tablet, Tareas</td></tr>
+<tr><td>6</td><td>No sale nada de más</td><td>WhatsApp</td></tr>
+</table>
+<p class="txt"><b>Variantes que entran:</b> respuesta ambigua por llamada · cancelar y reagendar · tocar otro botón del mismo mensaje · cita a 5 días · Expert en línea, sin correo, que no llega, que contrata, que no contrata y con pasarela · «Reagendar en oficina» · pedir «en línea» escribiendo con cita activa · otra plaza (cada mensaje por su línea) · cliente que llega directo a sucursal. Máximo un mensaje de Marketing al día al número de prueba, para no topar el límite de Meta.</p>
+
+<!-- ============ FLUJOS ============ -->
+<h2 class="sec" id="flujos">Las automatizaciones (62)</h2>
+<p class="secsub">Leídas de la cuenta el 27 de noviembre. Todas publicadas, salvo VG·01 (se publica al encender redes) y los respaldos.</p>
+<h3 class="sub">Principales</h3>
+<table>
+<tr><th>Flujo</th><th>Arranca cuando…</th><th>Qué hace</th></tr>
+<tr><td class="cod">VG·00 Sucursal</td><td>Se aparta una cita</td><td>Sucursal, modalidad, dirección, mapa, lugar de firma, fecha y hora en texto, ciclo de confirmación</td></tr>
+<tr><td class="cod">VG·01 Entrada</td><td>Primer mensaje, uno por canal</td><td>Canal, reel de origen, tarjeta en Lead nuevo (borrador)</td></tr>
+<tr><td class="cod">VG·02 No agendó</td><td>Califica</td><td>24 h y día 7 recordatorios por la línea general; nutrición</td></tr>
+<tr><td class="cod">VG·03 Agendó</td><td>Se aparta una cita</td><td>Suma reagenda, Agendó consultoría, confirmación, guía con imagen, evento a Meta</td></tr>
+<tr><td class="cod">VG·04 Primera llamada</td><td>Etiqueta agendo</td><td>Triaje de Dapta a los 5 min, 3 intentos</td></tr>
+<tr><td class="cod">VG·06 Confirmación</td><td>Se aparta una cita</td><td>Llamada 10:00 dos días antes · WhatsApp 18:00</td></tr>
+<tr><td class="cod">VG·08 Un día antes</td><td>Se aparta una cita</td><td>Recordatorio o liberación · recordatorio del día · ficha · cobro Expert en línea</td></tr>
+<tr><td class="cod">VG·09 Llegada</td><td>Ya llegué, QR, Asistió, Asistencia = Sí, tarjeta en Asistió</td><td>Registro, asistió, aviso con el Reporte, evento a Meta</td></tr>
+<tr><td class="cod">VG·10 No asistió</td><td>No asistió o 6:30 PM</td><td>Cancela la cita perdida, plantilla de no-show, nutrición a la 2.ª</td></tr>
+<tr><td class="cod">VG·11A Anticipo</td><td>Estado de pago = Anticipo</td><td>Aviso por correo desde su sucursal</td></tr>
+<tr><td class="cod">VG·11B Liquidación</td><td>Estado de pago = Liquidado</td><td>Aviso (si falta) y Carta compromiso</td></tr>
+<tr><td class="cod">VG·11C Cierre</td><td>Firma de un documento</td><td>Abonando o Liquidado, Ganada, Trámite, felicitación, compra a Meta</td></tr>
+<tr><td class="cod">VG·12 Reporte</td><td>Se envía el Reporte</td><td>Precio, resultado, pagos, saldo, estado, comprobante</td></tr>
+<tr><td class="cod">VG·13 Cortesía</td><td>Asistió (+3 h)</td><td>Seguimiento a quien no compró</td></tr>
+<tr><td class="cod">VG·14 Reporte pendiente</td><td>Asistió (+2 h)</td><td>Alerta y tarea si no hay Reporte</td></tr>
+<tr><td class="cod">VG·26 Bot calificó</td><td>Cambia la clasificación</td><td>D o Calificado · caso; evento Lead</td></tr>
+<tr><td class="cod">VG·28 / 28R Cobranza</td><td>Cambia la fecha compromiso</td><td>Recordatorios, tareas, trunco a 30 días; reinicio</td></tr>
+<tr><td class="cod">VG·29 Trunco</td><td>Propuesta de trunco</td><td>Tarea → 48 h → Trunco</td></tr>
+<tr><td class="cod">VG·30 Resultado de la llamada</td><td>Se aparta una cita</td><td>Actúa con lo que escribe el agente de voz</td></tr>
+<tr><td class="cod">VG·33 / 33B Expert</td><td>Pagó · expediente entregado</td><td>Tarea a los 3 días · mensaje del expediente</td></tr>
+<tr><td class="cod">VG·34 Asignar sucursal</td><td>Cambia la sucursal</td><td>Asigna contacto y tarjeta al asesor</td></tr>
+<tr><td class="cod">VG·35 Sincronizar nombre</td><td>Cambia la tarjeta</td><td>El nombre de la tarjeta pasa al contacto</td></tr>
+<tr><td class="cod">VG·36 Valor de la tarjeta</td><td>Cambia el precio</td><td>Valor de la oportunidad</td></tr>
+<tr><td class="cod">VG·37 Aviso Expert</td><td>Pagó el diagnóstico</td><td>Aviso por correo desde su sucursal</td></tr>
+<tr><td class="cod">VG·38 Pasarela</td><td>Pago con Mercado Pago</td><td>Registra el pago; si es de $1,500, diagnóstico Expert</td></tr>
+<tr><td class="cod">VG·39 Avatar Expert</td><td>Tipo de caso Expert</td><td>Avatar = Expert</td></tr>
+<tr><td class="cod">VG·41 Completar ficha</td><td>Aceptó el precio</td><td>Clasificación A/B/C de respaldo</td></tr>
+<tr><td class="cod">VG·42 Respaldo de oficina</td><td>Aceptó el precio o vio el video</td><td>Puede ir a la oficina y nivel de conciencia</td></tr>
+<tr><td class="cod">Comentarios IG+FB / TikTok</td><td>Comentario</td><td>Mensaje directo o respuesta con invitación</td></tr>
+</table>
+<h3 class="sub">Los que atienden botones (patrón R)</h3>
+<table>
+<tr><th>Flujo</th><th>Botones</th></tr>
+<tr><td class="cod">R06 Confirmación</td><td>Sí voy · Necesito cambiarla · Ya no voy · Ahí estaré</td></tr>
+<tr><td class="cod">R10 No asistió</td><td>Reagendar en oficina · Sí, reagendar · Prefiero en línea · Ya no me interesa</td></tr>
+<tr><td class="cod">R11C Felicitación</td><td>Sí, ya los tengo · Me falta algo · Tengo una duda</td></tr>
+<tr><td class="cod">R13 Seguimiento</td><td>Ya inicié mi trámite · Lo estoy pensando · Tengo una duda</td></tr>
+<tr><td class="cod">R28 Saldo</td><td>Ya pagué · Voy a pasar a pagar · Necesito más tiempo</td></tr>
+<tr><td class="cod">R33 Expediente Expert</td><td>Hoy · Mañana · Tengo una duda</td></tr>
+</table>
+<p class="txt">Solo registran (campos, etiquetas, tareas). <b>Quien le contesta al cliente es el bot.</b> Los botones de reagendar los atiende el bot, que ofrece horarios.</p>
+<h3 class="sub">Mini flujos de envío (19)</h3>
+<p class="txt">Uno por plantilla: eligen la línea según la sucursal (5 ciudades, en línea y, si no hay sucursal, la general con una tarea). Más dos de apoyo: <b>Mover a Calificado según Avatar</b> (regresa la tarjeta) y <b>Sumar Veces reagendó</b>.</p>
+<details class="mas"><summary>Ver los 19</summary><p class="txt" style="margin-top:8px">vg_confirmacion_cita · vg_material_preparacion · vg_confirma_asistencia · vg_cita_confirmada · vg_cambio_horario · vg_cita_cancelada · vg_cita_liberada_con_opcion · vg_recordatorio_manana · vg_recordatorio_dia_cita · vg_no_asistio · vg_no_asistio_opcion_online · vg_seguimiento_asesoria · vg_recordatorio_saldo · vg_felicitacion_liquidacion · vg_expert_cita · vg_expert_expediente · vg_pago_recibido · Mover a Calificado según Avatar · Sumar Veces reagendó</p></details>
+<p class="txt"><b>No son del sistema:</b> «PRUEBA · Firma de documento» (se apaga al arrancar), una prueba de Dapta y 3 respaldos. <b>Diseñados para después:</b> nutrición, medición del video, Legal y Check-in (fase 2).</p>
+
+<!-- ============ PLANTILLAS ============ -->
+<h2 class="sec" id="plantillas">Los mensajes de WhatsApp (23 en uso)</h2>
+<p class="secsub">Generales para las 5 ciudades: la dirección y el mapa se llenan con los datos de su sucursal. <span class="pill util">Utilidad</span> <span class="pill mkt">Marketing</span> (Meta limita cuántas recibe un mismo número).</p>
+<table>
+<tr><th>Plantilla</th><th></th><th>Cuándo</th><th>Botones → quién atiende</th></tr>
+<tr><td class="cod">vg_confirmacion_cita</td><td><span class="pill util">U</span></td><td>Al agendar, oficina</td><td>Ahí estaré (abre el mapa)</td></tr>
+<tr><td class="cod">vg_material_preparacion_sucursal / _en_linea</td><td><span class="pill mkt">M</span></td><td>5 min después, guía con imagen</td><td>—</td></tr>
+<tr><td class="cod">vg_confirmacion_online</td><td><span class="pill util">U</span></td><td>Al agendar, en línea (lleva el enlace)</td><td>Ahí estaré → R06</td></tr>
+<tr><td class="cod">vg_expert_cita</td><td><span class="pill util">U</span></td><td>Al agendar, Expert</td><td>Ahí estaré</td></tr>
+<tr><td class="cod">vg_confirma_asistencia</td><td><span class="pill util">U</span></td><td>Dos días antes, 18:00</td><td>Sí voy · Necesito cambiarla · Ya no voy → R06</td></tr>
+<tr><td class="cod">vg_cita_confirmada / _online</td><td><span class="pill util">U</span></td><td>Confirmó por llamada</td><td>—</td></tr>
+<tr><td class="cod">vg_cambio_horario</td><td><span class="pill mkt">M</span></td><td>Pidió cambio</td><td>Elegir nuevo horario → bot</td></tr>
+<tr><td class="cod">vg_cita_cancelada</td><td><span class="pill util">U</span></td><td>Ya no va</td><td>Agendar otra fecha → bot</td></tr>
+<tr><td class="cod">vg_cita_liberada_con_opcion</td><td><span class="pill mkt">M</span></td><td>Un día antes, sin respuesta</td><td>Quiero otra cita → bot</td></tr>
+<tr><td class="cod">vg_recordatorio_manana</td><td><span class="pill util">U</span></td><td>Un día antes, 8:00</td><td>Ahí estaré · Necesito cambiarla → R06</td></tr>
+<tr><td class="cod">vg_recordatorio_dia_cita</td><td><span class="pill util">U</span></td><td>Día de la cita, 8:00</td><td>Ya llegué → VG·09 · Necesito cambiarla → R06</td></tr>
+<tr><td class="cod">vg_recordatorio_online</td><td><span class="pill util">U</span></td><td>Un día antes y el día, en línea</td><td>Ahí estaré · Necesito cambiarla → R06</td></tr>
+<tr><td class="cod">vg_no_asistio_opcion_online</td><td><span class="pill mkt">M</span></td><td>No llegó a la oficina</td><td>Reagendar en oficina · Prefiero en línea · Ya no me interesa → R10 + bot</td></tr>
+<tr><td class="cod">vg_no_asistio</td><td><span class="pill mkt">M</span></td><td>No llegó en línea</td><td>Sí, reagendar · Ya no me interesa → R10 + bot</td></tr>
+<tr><td class="cod">vg_seguimiento_asesoria</td><td><span class="pill util">U</span></td><td>3 h después, si no compró</td><td>→ R13</td></tr>
+<tr><td class="cod">vg_pago_recibido</td><td><span class="pill util">U</span></td><td>Cada pago</td><td>— (monto y concepto)</td></tr>
+<tr><td class="cod">vg_recordatorio_saldo</td><td><span class="pill util">U</span></td><td>Cobranza</td><td>→ R28</td></tr>
+<tr><td class="cod">vg_felicitacion_liquidacion</td><td><span class="pill util">U</span></td><td>Al firmar la Carta</td><td>→ R11C</td></tr>
+<tr><td class="cod">vg_expert_expediente</td><td><span class="pill mkt">M</span></td><td>Expediente Expert listo</td><td>Hoy · Mañana · Tengo una duda → R33</td></tr>
+<tr><td class="cod">vg_retomar_cita</td><td><span class="pill mkt">M</span></td><td>No agendó, 24 h (línea general)</td><td>Quiero agendar · Tengo una duda → bot · Ahora no</td></tr>
+<tr><td class="cod">vg_ultimo_intento</td><td><span class="pill mkt">M</span></td><td>No agendó, día 7 (línea general)</td><td>Sí me interesa → bot · Ya no, gracias</td></tr>
+</table>
+<p class="txt"><b>Las 7 líneas:</b> Guadalajara 33 2101 7248 · Morelia 443 530 1070 · Aguascalientes 449 388 1339 · León 477 582 1360 · Querétaro 442 905 3856 · En línea 33 2101 7108 · General 33 2101 6711.</p>
+
+<!-- ============ REPORTE ============ -->
+<h2 class="sec" id="reporte">El Reporte del asesor (formulario)</h2>
+<p class="secsub">17 preguntas; cada una aparece solo cuando aplica. Llega en el aviso de llegada con el teléfono del cliente ya puesto. <b>Nuevo el 27 de noviembre:</b> dos preguntas obligatorias de origen.</p>
+<table>
+<tr><th>Pregunta</th><th>Aparece cuando</th></tr>
+<tr><td>Teléfono del cliente · ¿Quién atendió? · ¿Qué vas a reportar?</td><td>Siempre</td></tr>
+<tr><td><b>¿Cómo nos conoció?</b> (TikTok · Instagram · Facebook · Sitio web · Recomendación · Otro) <span class="pill ok">nuevo</span></td><td>Resultado de la consultoría (obligatoria)</td></tr>
+<tr><td><b>¿Dónde agendó su cita?</b> (WhatsApp · Facebook · Instagram · TikTok · Directo en sucursal, sin cita) <span class="pill ok">nuevo</span></td><td>Resultado de la consultoría (obligatoria)</td></tr>
+<tr><td>¿Cómo terminó la consultoría? · En una frase: su verdadera preocupación</td><td>Resultado de la consultoría</td></tr>
+<tr><td>Paquete · Correo</td><td>Liquidó o dejó anticipo</td></tr>
+<tr><td>Precio total</td><td>Solo Expert (se cotiza)</td></tr>
+<tr><td>¿Cuánto pagó hoy?</td><td>Anticipo, abono o diagnóstico Expert</td></tr>
+<tr><td>¿Cómo pagó? (Transferencia · Efectivo · Terminal · QR · Pasarela)</td><td>Cuando hay pago</td></tr>
+<tr><td>¿Por qué deja anticipo? · ¿Para cuándo paga lo que falta?</td><td>Anticipo (la fecha también en abono)</td></tr>
+<tr><td>¿Por qué no compró?</td><td>No compró o cliente perdido</td></tr>
+<tr><td>Comprobante de pago · «Verifiqué el depósito»</td><td>Transferencia</td></tr>
+</table>
+<p class="txt">Las dos preguntas nuevas sirven para medir de dónde llegan las ventas y separar a quien agendó por redes o WhatsApp de quien llegó directo a la sucursal. «¿Cómo nos conoció?» es el mismo dato que preguntará la llamada de triaje: el asesor lo confirma.</p>
+
+<!-- ============ FRAGMENTOS ============ -->
+<h2 class="sec" id="fragmentos">Las respuestas guardadas</h2>
+<p class="secsub">En Conversaciones → Fragmentos. El asesor las inserta con un clic en el chat del cliente. Toman el banco y los enlaces de los datos de la cuenta: si cambian, se actualizan todas.</p>
+<table>
+<tr><th>Respuesta</th><th>Para quién</th><th>Qué dice</th></tr>
+<tr><td>Pago · Transferencia</td><td>Todos</td><td>Banco, titular y CLABE (de prueba hasta tener los reales); el asesor escribe el monto; pide la foto del comprobante</td></tr>
+<tr><td>Pago · Renovación Express (tarjeta)</td><td>Renovación</td><td>Enlace de pago de $999</td></tr>
+<tr><td>Pago · Premium AXIS 360° (tarjeta)</td><td>Premium</td><td>Enlace de pago de $4,999</td></tr>
+<tr><td>Pago · Perdón AXIS Waiver (tarjeta)</td><td>Perdón</td><td>Enlace de pago de $9,999</td></tr>
+<tr><td>Pago · Diagnóstico Expert (tarjeta)</td><td>Expert, antes de conectarse</td><td>Enlace de pago de $1,500; se toma a cuenta</td></tr>
+</table>
+<p class="txt">Las de tarjeta piden poner el mismo WhatsApp y elegir la bandera de México, para que el pago caiga en su ficha. Una por paquete: el cliente ve solo su oferta. Solo se mandan dentro de las 24 horas de WhatsApp; fuera de ellas, se le llama.</p>
+
+<!-- ============ PAGOS ============ -->
+<h2 class="sec" id="pagos">Los pagos</h2>
+<table>
+<tr><th>Caso</th><th>Cómo paga</th><th>Quién registra</th></tr>
+<tr><td>Sucursal</td><td>En el mostrador: efectivo, terminal, QR, transferencia o enlace</td><td>El Reporte</td></tr>
+<tr><td>En línea (4 casos de turista)</td><td>En la videollamada, antes de la firma: respuesta guardada de tarjeta o de transferencia</td><td>Pasarela automática o Reporte</td></tr>
+<tr><td>Expert en línea</td><td><b>Antes de conectarse</b>: Erika recibe la tarea y le manda el enlace</td><td>Pasarela automática o Reporte</td></tr>
+<tr><td>Abono desde su casa</td><td>Pregunta en el chat; el bot lo pasa al asesor; transferencia</td><td>El Reporte</td></tr>
+<tr><td>Anticipo con tarjeta (monto libre)</td><td>Factura manual o terminal en sucursal</td><td>El Reporte</td></tr>
+</table>
+<table>
+<tr><th>Transferencia, paso a paso</th><th>Qué pasa</th></tr>
+<tr><td>1</td><td>El asesor manda la respuesta guardada con los datos y pide la foto del comprobante por el mismo chat</td></tr>
+<tr><td>2</td><td>Verifica en la cuenta que el dinero llegó; la captura sola no vale</td></tr>
+<tr><td>3</td><td>Lo registra en el Reporte con el monto, el medio, la captura y la casilla «Verifiqué el depósito»</td></tr>
+<tr><td>4</td><td>Al cliente le llega su comprobante: «recibimos tu pago de $X por tal concepto»</td></tr>
+</table>
+<p class="txt"><b>Un solo dueño del dinero por pago:</b> o lo registra el Reporte, o la pasarela. Precio normal, sin tasas ni meses: MyVisaGo absorbe la comisión. <b>Al cliente le llega</b> el comprobante por WhatsApp en cada pago, la Carta compromiso al liquidar y la felicitación; el recibo de High Level (en español) llega a su correo cuando paga con enlace.</p>
+
+<!-- ============ PIEZAS ============ -->
+<h2 class="sec" id="piezas">Las piezas del sistema</h2>
+<table>
+<tr><th>Pieza</th><th>Cuántas</th><th>Para qué</th></tr>
+<tr><td>Líneas de WhatsApp</td><td>7</td><td>Una por ciudad, la de en línea y la general. Los recordatorios llegan con la lada de cada plaza</td></tr>
+<tr><td>Bot de chat</td><td>1</td><td>Pregunta la ciudad, califica, manda la landing y agenda en la red donde llegó el cliente</td></tr>
+<tr><td>Agentes de voz</td><td>2 (luego 4)</td><td>Triaje y confirmación, los mismos para las 5 ciudades. Los hace Dapta</td></tr>
+<tr><td>Tableros</td><td>3</td><td>Ventas (el que se usa), Trámite y Reintento (fase 2)</td></tr>
+<tr><td>Usuarios</td><td>6</td><td>Uno por sucursal y uno en línea. Cada uno ve solo a sus clientes, desde el primer mensaje</td></tr>
+<tr><td>Calendarios</td><td>6</td><td>Uno por ciudad, con su horario y su cupo, más el de en línea</td></tr>
+<tr><td>Formulario</td><td>1</td><td>El Reporte del asesor: resultado y dinero</td></tr>
+<tr><td>Documentos</td><td>2</td><td>Aviso (contrato y privacidad) y Carta compromiso (paquete, monto y plazo)</td></tr>
+<tr><td>Pasarela</td><td>1</td><td>Mercado Pago, con un enlace fijo por paquete</td></tr>
+<tr><td>Respuestas guardadas</td><td>5</td><td>Datos de pago con un clic</td></tr>
+<tr><td>Carteles QR</td><td>5</td><td>Uno por sucursal, para registrar la llegada</td></tr>
+</table>
+<h3 class="sub">Horarios y cupo por oficina</h3>
+<table>
+<tr><th>Oficina</th><th>Citas por hora</th><th>Lunes a viernes</th><th>Sábado</th><th>Última cita del sábado</th></tr>
+<tr><td>Guadalajara</td><td>3</td><td>9:30 – 18:00</td><td>9:00 – 14:00</td><td>13:00</td></tr>
+<tr><td>Morelia</td><td>2</td><td>9:00 – 18:00</td><td>9:00 – 13:00</td><td>12:00</td></tr>
+<tr><td>Aguascalientes</td><td>1</td><td>9:00 – 18:00</td><td>9:00 – 13:00</td><td>12:00</td></tr>
+<tr><td>León</td><td>1</td><td>9:00 – 18:00</td><td>9:00 – 12:00</td><td>11:00</td></tr>
+<tr><td>Querétaro</td><td>1</td><td>9:00 – 18:00</td><td>9:00 – 13:00</td><td>12:00</td></tr>
+<tr><td>En línea</td><td>1</td><td colspan="3">Erika</td></tr>
+</table>
+<p class="txt">Máximo 4 días de anticipación, porque las citas lejanas no llegan. De lunes a viernes las oficinas cierran a las 6, así que la última cita es a las 5. Domingo cerrado, aunque el agente de voz sí llama ese día para confirmar las citas del martes.</p>
+
+<!-- ============ DATOS ============ -->
+<h2 class="sec" id="datos">Los datos de cada cliente</h2>
+<div class="cols">
+<p><b>Resumen del cliente (28)</b><br>Caso, tipo de caso Expert, clasificación y razón, sucursal, modalidad, ciudad, canal y reel de origen, filtros (visa, edad, estancia ilegal, deportación, mintió), pasaporte, cuándo y para qué viaja, si puede ir a la oficina, si aceptó el precio, nivel de conciencia, dolor y objeción, dolor real según el asesor, motivo de no compra, asesor que atendió, triaje.</p>
+<p><b>Cita y asistencia (9)</b><br>Confirmó asistencia, asistencia a la cita, registro de llegada, resultado de la cita, motivo de no asistencia, Aviso y Carta firmados, lugar de firma.</p>
+<p><b>Pagos (18)</b><br>Paquete, precio total, total abonado, saldo, anticipo, forma, medio y estado de pago, fechas de último pago, compromiso y liquidación, plazo, diagnóstico Expert, trunco.</p>
+<p><b>Nuevos (27 nov)</b><br>Dónde agendó · Cómo nos conoció · Triaje: ¿vio el video? · Triaje: qué le pareció el video · Triaje: por qué confía en MyVisaGo.</p>
+<p><b>Sistema (21, no se tocan)</b><br>Ciclo de confirmación, fecha y hora en texto, dirección y mapa, landing enviada, método de agenda, retención del video, resultado y resumen de llamada, tipo de reporte, monto de hoy, veces que reagendó y que no asistió.</p>
+<p><b>Trámite y posventa (20, fase 2)</b><br>Borrador, luz verde, pago consular, citas, Check-in, entrevista, resultado, reseña, entrega, expediente Expert.</p>
+</div>
+<h3 class="sub">Etiquetas (79)</h3>
+<table>
+<tr><th>Grupo</th><th>Etiquetas</th></tr>
+<tr><td>Origen</td><td class="cod">reel_* · canal_* · comento_*</td></tr>
+<tr><td>Bot</td><td class="cod">bot_califico_ok · lead_descalificado · avatar_* · requiere_asesor_humano · humano_atiende · stop bot</td></tr>
+<tr><td>Cita</td><td class="cod">agendo · confirmo · cancelo · reagendo · cita_liberada · no_show · asistio · modalidad_online · lead_magnet_enviado · llamada_confirmacion · dnd_voz</td></tr>
+<tr><td>Esperando respuesta</td><td class="cod">esperando_confirmacion · _no_asistio · _seguimiento · _comprobante · _respuesta_saldo · _expediente</td></tr>
+<tr><td>Venta y pago</td><td class="cod">asistio_no_compro · no_compro · anticipo · liquidado · cliente · oferta_* · propuesta_trunco · trunco · revisar_silencio</td></tr>
+<tr><td>Expert</td><td class="cod">expert_pagado · expert_expediente_entregado</td></tr>
+<tr><td>Salida</td><td class="cod">nutricion_larga</td></tr>
+<tr><td>Video (por conectar)</td><td class="cod">abrio_landing · vio_25 · vio_50 · vio_75 · vio_completo</td></tr>
+<tr><td>Fase 2</td><td class="cod">luz_verde · citas_asignadas · pago_consular_ok · checkin_* · visa_aprobada · visa_negada · resena_pedida · testimonio_*</td></tr>
+</table>
+<p class="txt"><b>Listas de control</b> (Contactos): Estado de cuenta (la ven los asesores) · Alerta: firmó sin pago · Alerta: asistió sin Reporte · Pagos de hoy. Las dos alertas deben estar vacías cada día.</p>
+
+<!-- ============ VOZ ============ -->
+<h2 class="sec" id="voz">El agente de voz (Dapta)</h2>
+<table>
+<tr><th>Agente</th><th>Cuándo</th><th>Estado</th></tr>
+<tr><td>1 · Triaje (Sofía)</td><td>5 min después de agendar</td><td><span class="pill ok">probado</span> con línea provisional</td></tr>
+<tr><td>2 · Confirmación</td><td>Dos días antes, 10:00</td><td><span class="pill ok">probado</span></td></tr>
+<tr><td>3 · No asistió</td><td>El mismo día</td><td><span class="pill pausa">después</span></td></tr>
+<tr><td>4 · Llamadas de entrada</td><td>Cuando el cliente llama</td><td><span class="pill pausa">después</span></td></tr>
+</table>
+<table>
+<tr><th>Lo que contesta la persona</th><th>Qué pasa</th><th>Su tarjeta</th></tr>
+<tr><td>Sí voy</td><td>En la llamada de confirmación, le llega su confirmación por WhatsApp</td><td>Confirmó</td></tr>
+<tr><td>Quiero cambiarla</td><td>Se libera el horario y el bot le ofrece otros</td><td>Regresa a su caso</td></tr>
+<tr><td>Ya no voy</td><td>Se cancela y se le deja la puerta abierta</td><td>Regresa a su caso</td></tr>
+<tr><td>Contesta con dudas</td><td>Queda anotado; sigue el ciclo normal</td><td>Sin cambio</td></tr>
+<tr><td>No contesta o buzón</td><td>Reintenta a los 10 minutos y a la hora; si era la de confirmación, a las 6 pm le llega el WhatsApp con botones</td><td>Sin cambio</td></tr>
+<tr><td>Pide una persona</td><td>Tarea para el asesor de su ciudad</td><td>Sin cambio</td></tr>
+<tr><td>No me llamen</td><td>No se le vuelve a llamar; sigue por WhatsApp</td><td>Sin cambio</td></tr>
+</table>
+<p class="txt">Sofía no vende ni asesora: confirma y mide. Si el agente se apaga, el sistema sigue con los mensajes de WhatsApp.</p>
+<p class="txt"><b>Pendiente con Dapta:</b> las líneas mexicanas por sucursal y las 3 preguntas nuevas del triaje (de dónde nos conoció, si vio el video y qué le pareció, por qué confía en MyVisaGo). Sirven para medir y para anticipar el no-show antes de la llamada de los dos días. También: despedida más humana, presentarse solo como «Sofía» y hacer siempre la pregunta final.</p>
+
+<!-- ============ EXPERT / EN LÍNEA ============ -->
+<h2 class="sec" id="expert">Expert y la atención en línea</h2>
+<p class="txt"><b>Expert</b> es todo lo que no es visa de turista (inversionista, trabajo, estudios, residencia…). Se separa al calificar y usa los mismos flujos hasta la llegada. Paga el diagnóstico de <b>$1,500 completo</b>: en sucursal al empezar y <b>en línea antes de conectarse</b>. Al pagar recibe su Aviso y, 3 días después, su expediente. Si contrata, es una venta nueva con los $1,500 a cuenta.</p>
+<table>
+<tr><th>Cita de Expert</th><th>Qué pasa</th></tr>
+<tr><td>1</td><td>El bot detecta que no es visa de turista y le explica el modelo: cada caso es distinto, no hay precios de lista. Le avisa los $1,500 antes de agendar</td></tr>
+<tr><td>2</td><td>Le agenda en el calendario de su ciudad, o en el de en línea. Le llega su confirmación de Expert</td></tr>
+<tr><td>3</td><td>Paga sus $1,500: en la oficina al empezar; en línea, antes de conectarse con Erika (enlace o transferencia). Se registra y le llega su comprobante</td></tr>
+<tr><td>4</td><td>Recibe su Aviso por correo. Tres días después, su asesor le entrega el diagnóstico; si se pasa el plazo, el asesor recibe una tarea</td></tr>
+<tr><td>5</td><td>Si hace el trámite, los $1,500 se toman a cuenta. Si no, el cobro se queda, porque el expediente ya se armó</td></tr>
+</table>
+<p class="txt"><b>En línea</b> vale para los 5 casos y las 5 sucursales; la atiende Erika por la línea en línea y su calendario. Es para quien vive donde no hay oficina, lo prefiere, no puede ir o no llegó a la oficina. El bot no la ofrece de entrada. No hay QR: Erika marca la asistencia en la ficha o arrastra la tarjeta. La firma es por correo desde el celular. Falta conectar Google Meet para que cada cita traiga su enlace.</p>
+
+<!-- ============ REGLAS ============ -->
+<h2 class="sec" id="reglas">Reglas de construcción</h2>
+<p class="secsub">Lo que se aprendió construyendo. Se revisa antes de tocar cualquier automatización.</p>
+<ul class="lista">
+<li>Todo lo que depende de la ciudad va por el dato <b>Sucursal</b>: línea, remitente, calendario y asesor.</li>
+<li>Las plantillas de sucursal salen por su mini flujo; las de en línea, directo por su línea.</li>
+<li>Avisos y tareas, siempre al asesor asignado; nunca al administrador.</li>
+<li>El bot solo llena datos; los flujos deciden y mueven la tarjeta. Al tocar un botón, solo el bot le contesta.</li>
+<li>Para leer un botón se usa una etiqueta «esperando…» y un flujo de respuesta (R), porque la espera de High Level no escucha mensajes de otro flujo.</li>
+<li>Cada cambio se verifica contra la blueprint y no puede romper otro recorrido. No basta con 0 errores: tiene que funcionar en vivo.</li>
+<li>Límites de High Level: no hay condición por estado de la cita; una oportunidad se busca antes de moverla; una cita que cambia de estado saca sus flujos; las fechas en español se saltan en las esperas; el 0 cuenta como vacío.</li>
+<li>En pruebas: forzar solo adelanta esperas; los datos los pone el flujo. Máximo un mensaje de Marketing al día al número de prueba.</li>
+</ul>
+
+<!-- ============ PENDIENTES ============ -->
+<h2 class="sec" id="pendientes">Lo que falta, en orden</h2>
+<table>
+<tr><th>#</th><th>Qué</th></tr>
+<tr><td>1</td><td>Prueba de pago real con Mercado Pago ($10)</td></tr>
+<tr><td>2</td><td>Dapta: líneas por sucursal y preguntas nuevas del triaje</td></tr>
+<tr><td>3</td><td>Auditoría final de punta a punta: 7 recorridos con todas sus variantes</td></tr>
+<tr><td>4</td><td>Bot: prueba por escenarios, seguimientos, encender Facebook, Instagram y TikTok</td></tr>
+<tr><td>5</td><td>Pagos: datos bancarios reales, recibo al liquidar, dominio propio, página de gracias, comprobante por medio de pago, asesores por sucursal en el Reporte</td></tr>
+<tr><td>6</td><td>Al final: Google Calendar y Meet, activar usuarios, permisos por sucursal, usuario de Edgar, limpieza de pruebas</td></tr>
+<tr><td>7</td><td>Manual y videos de capacitación</td></tr>
+<tr><td>—</td><td>Fase 2: Legal y Check-in, nutrición, remarketing con testimonios, medición del video</td></tr>
+</table>
+
+<!-- ============ CAPACITACIÓN ============ -->
+<h2 class="sec" id="capacitacion">La capacitación del equipo</h2>
+<p class="txt">Cada etapa de esta blueprint, vista desde el asesor, se vuelve un módulo: un <b>manual en PDF</b> y <b>videos tutoriales</b> en la comunidad <b>«MyVisaGo Team»</b> dentro de High Level (Comunidades), con acceso para todos los asesores. A los 8 días, videollamada con Mike para dudas; después, cada 15 días, para retroalimentación de la plataforma.</p>
+
+<footer>MyVisaGo · Blueprint del sistema · actualizada el 27 de noviembre de 2026 · documento interno.</footer>
+</div>
 </body>
 </html>
