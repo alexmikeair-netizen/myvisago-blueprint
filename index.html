@@ -93,14 +93,14 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <p class="sub">El camino completo del cliente dentro de High Level: qué pasa en cada etapa, qué automatización lo hace, qué mensaje sale y por qué línea, qué botón toca y quién lo atiende, qué datos se guardan y a dónde regresa cada persona cuando reagenda o se sale.</p>
 </header>
 
-<div class="aviso"><strong>Estado al 27 de noviembre de 2026:</strong> las etapas 1 a 6 están construidas, publicadas y probadas con el contacto de prueba en los <strong>7 recorridos</strong>. Esta semana se cerró el no-show con reagenda, los pagos (precio normal sin tasas ni meses, enlaces fijos de Mercado Pago, respuestas guardadas y recibo en español) y dos preguntas nuevas en el Reporte del asesor. Falta: la prueba de pago real, las líneas mexicanas del agente de voz, la auditoría final de punta a punta y encender el bot en Facebook, Instagram y TikTok.</div>
+<div class="aviso"><strong>Estado al 28 de noviembre de 2026:</strong> las etapas 1 a 6 están construidas, publicadas y probadas con el contacto de prueba en los <strong>7 recorridos</strong>. Ya se cerraron la prueba de pago real con Mercado Pago, los datos bancarios reales, los asesores por sucursal en el Reporte, los usuarios y permisos por sucursal y el respaldo que clasifica a quien el bot no alcanzó a calificar. Falta: las líneas mexicanas y el triaje nuevo del agente de voz, la auditoría final de punta a punta, conectar Google Calendar y Meet, y encender el bot en Facebook, Instagram y TikTok.</div>
 
 <nav class="ind">
 <a href="#casos">Casos</a><a href="#recorrido">Recorrido</a><a href="#bucles">Bucles</a><a href="#recorridos">7 recorridos</a><a href="#prueba">Prueba final</a><a href="#flujos">Flujos</a><a href="#plantillas">Plantillas</a><a href="#reporte">Reporte</a><a href="#fragmentos">Respuestas guardadas</a><a href="#pagos">Pagos</a><a href="#datos">Campos y etiquetas</a><a href="#voz">Agente de voz</a><a href="#expert">Expert y en línea</a><a href="#reglas">Reglas</a><a href="#pendientes">Pendientes</a><a href="#capacitacion">Capacitación</a>
 </nav>
 
 <div class="kpis">
-<div class="kpi"><b>66</b><span>flujos en la cuenta (36 principales, 6 de respuesta, 19 mini flujos y 5 de prueba)</span></div>
+<div class="kpi"><b>70</b><span>flujos en la cuenta (37 principales, 6 de respuesta, 19 mini flujos y 8 de prueba o respaldo)</span></div>
 <div class="kpi"><b>23</b><span>plantillas de WhatsApp en uso</span></div>
 <div class="kpi"><b>7</b><span>líneas de WhatsApp (5 sucursales, en línea y general)</span></div>
 <div class="kpi"><b>104</b><span>campos del cliente</span></div>
@@ -292,7 +292,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <tr><td>2</td><td>Llega la plantilla correcta, por la línea de su sucursal, con nombre, fecha, hora y dirección bien escritos</td><td>WhatsApp</td></tr>
 <tr><td>3</td><td>Cada botón se toca y hace lo que dice; nunca dos respuestas</td><td>Ficha + WhatsApp</td></tr>
 <tr><td>4</td><td>La tarjeta queda en su etapa, con el asesor de su sucursal</td><td>Pipeline</td></tr>
-<tr><td>5</td><td>Avisos y tareas le llegan al asesor asignado</td><td>Campana, tablet, Tareas</td></tr>
+<tr><td>5</td><td>Avisos y tareas le llegan al asesor asignado y vencen al momento</td><td>Campana, tablet, Tareas</td></tr>
 <tr><td>6</td><td>No sale nada de más</td><td>WhatsApp</td></tr>
 </table>
 <p class="txt"><b>Variantes que entran:</b> respuesta ambigua por llamada · cancelar y reagendar · tocar otro botón del mismo mensaje · cita a 5 días · Expert en línea, sin correo, que no llega, que contrata, que no contrata y con pasarela · «Reagendar en oficina» · pedir «en línea» escribiendo con cita activa · otra plaza (cada mensaje por su línea) · cliente que llega directo a sucursal. Máximo un mensaje de Marketing al día al número de prueba, para no topar el límite de Meta.</p>
@@ -311,27 +311,28 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <tr><td class="cod">VG·06 Confirmación</td><td>Se aparta una cita</td><td>Llamada 10:00 dos días antes · WhatsApp 18:00</td></tr>
 <tr><td class="cod">VG·08 Un día antes</td><td>Se aparta una cita</td><td>Recordatorio o liberación · recordatorio del día · ficha · cobro Expert en línea</td></tr>
 <tr><td class="cod">VG·09 Llegada</td><td>Ya llegué, QR, Asistió, Asistencia = Sí, tarjeta en Asistió</td><td>Registro, asistió, aviso con el Reporte, evento a Meta</td></tr>
-<tr><td class="cod">VG·10 No asistió</td><td>No asistió o 6:30 PM</td><td>Cancela la cita perdida, plantilla de no-show, nutrición a la 2.ª</td></tr>
+<tr><td class="cod">VG·10 No asistió</td><td>No asistió o 6:30 PM</td><td>Cancela la cita perdida, plantilla de no-show, nutrición a la 2.ª · al Expert que ya pagó se le respeta el pago y se le reagenda</td></tr>
 <tr><td class="cod">VG·11A Anticipo</td><td>Estado de pago = Anticipo</td><td>Aviso por correo desde su sucursal</td></tr>
 <tr><td class="cod">VG·11B Liquidación</td><td>Estado de pago = Liquidado</td><td>Aviso (si falta) y Carta compromiso</td></tr>
 <tr><td class="cod">VG·11C Cierre</td><td>Firma de un documento</td><td>Abonando o Liquidado, Ganada, Trámite, felicitación, compra a Meta</td></tr>
-<tr><td class="cod">VG·12 Reporte</td><td>Se envía el Reporte</td><td>Espera 1 minuto a VG·43; precio, resultado, pagos, saldo, estado, comprobante</td></tr>
-<tr><td class="cod">VG·43 Sucursal y asesor</td><td>Se envía el Reporte</td><td>Sucursal y asesor según lo elegido; tarjeta nueva a quien llegó sin cita</td></tr>
+<tr><td class="cod">VG·12 Reporte</td><td>Se envía el Reporte</td><td>Espera 1 minuto a VG·43; precio, resultado, pagos, saldo, estado, comprobante · no suma dos veces el mismo abono del día</td></tr>
+<tr><td class="cod">VG·43 Sucursal y asesor</td><td>Se envía el Reporte</td><td>Sucursal y asesor según lo elegido; tarjeta nueva a quien llegó sin cita · si el teléfono no tiene tarjeta, avisa «Revisa el teléfono»</td></tr>
 <tr><td class="cod">VG·44 Trunco que paga</td><td>Liquida</td><td>Si venía de Trunco, le quita las etiquetas y datos de Trunco</td></tr>
 <tr><td class="cod">VG·45 Seguimiento Expert</td><td>Expediente entregado</td><td>Si no contrata: tarea al asesor a los 3 y a los 7 días</td></tr>
 <tr><td class="cod">VG·46 Descalificado</td><td>Pasa a D</td><td>Deja de recibir los mensajes de «no agendó»</td></tr>
+<tr><td class="cod">VG·47 Respaldo de clasificación</td><td>Dijo cuándo viaja y a la hora sigue sin clasificar</td><td>Lo clasifica B o C (nunca A) para que tenga su tarjeta y su seguimiento</td></tr>
 <tr><td class="cod">VG·13 Cortesía</td><td>Asistió (+3 h)</td><td>Seguimiento a quien no compró</td></tr>
 <tr><td class="cod">VG·14 Reporte pendiente</td><td>Asistió (+2 h)</td><td>Alerta y tarea si no hay Reporte</td></tr>
 <tr><td class="cod">VG·26 Bot calificó</td><td>Cambia la clasificación</td><td>D o Calificado · caso; evento Lead</td></tr>
 <tr><td class="cod">VG·28 / 28R Cobranza</td><td>Cambia la fecha compromiso</td><td>Recordatorios, tareas, trunco a 30 días; reinicio</td></tr>
 <tr><td class="cod">VG·29 Trunco</td><td>Propuesta de trunco</td><td>Tarea → 48 h → Trunco</td></tr>
-<tr><td class="cod">VG·30 Resultado de la llamada</td><td>Se aparta una cita</td><td>Actúa con lo que escribe el agente de voz</td></tr>
+<tr><td class="cod">VG·30 Resultado de la llamada</td><td>Se aparta una cita</td><td>Actúa con lo que escribe el agente de voz y vacía el resultado al terminar, en todas sus ramas</td></tr>
 <tr><td class="cod">VG·33 / 33B Expert</td><td>Pagó · expediente entregado</td><td>Tarea a los 3 días · mensaje del expediente</td></tr>
 <tr><td class="cod">VG·34 Asignar sucursal</td><td>Cambia la sucursal</td><td>Asigna contacto y tarjeta al asesor</td></tr>
 <tr><td class="cod">VG·35 Sincronizar nombre</td><td>Cambia la tarjeta</td><td>El nombre de la tarjeta pasa al contacto</td></tr>
 <tr><td class="cod">VG·36 Valor de la tarjeta</td><td>Cambia el precio</td><td>Valor de la oportunidad</td></tr>
 <tr><td class="cod">VG·37 Aviso Expert</td><td>Pagó el diagnóstico</td><td>Aviso por correo desde su sucursal</td></tr>
-<tr><td class="cod">VG·38 Pasarela</td><td>Pago con Mercado Pago</td><td>Registra el pago; si es de $1,500, diagnóstico Expert</td></tr>
+<tr><td class="cod">VG·38 Pasarela</td><td>Pago con Mercado Pago</td><td>Registra el pago; si es de $1,500, diagnóstico Expert · tarea al asesor para llenar el Reporte con «Pasarela»</td></tr>
 <tr><td class="cod">VG·39 Avatar Expert</td><td>Tipo de caso Expert</td><td>Avatar = Expert</td></tr>
 <tr><td class="cod">VG·41 Completar ficha</td><td>Aceptó el precio</td><td>Clasificación A/B/C de respaldo</td></tr>
 <tr><td class="cod">VG·42 Respaldo de oficina</td><td>Aceptó el precio o vio el video</td><td>Puede ir a la oficina y nivel de conciencia</td></tr>
@@ -410,7 +411,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <p class="secsub">En Conversaciones → Fragmentos. El asesor las inserta con un clic en el chat del cliente. Toman el banco y los enlaces de los datos de la cuenta: si cambian, se actualizan todas.</p>
 <table>
 <tr><th>Respuesta</th><th>Para quién</th><th>Qué dice</th></tr>
-<tr><td>Pago · Transferencia</td><td>Todos</td><td>Banco, titular y CLABE (de prueba hasta tener los reales); el asesor escribe el monto; pide la foto del comprobante</td></tr>
+<tr><td>Pago · Transferencia</td><td>Todos</td><td>Banco, titular y CLABE reales de MyVisaGo; el asesor escribe el monto; pide la foto del comprobante</td></tr>
 <tr><td>Pago · Renovación Express (tarjeta)</td><td>Renovación</td><td>Enlace de pago de $999</td></tr>
 <tr><td>Pago · Premium AXIS 360° (tarjeta)</td><td>Premium</td><td>Enlace de pago de $4,999</td></tr>
 <tr><td>Pago · Perdón AXIS Waiver (tarjeta)</td><td>Perdón</td><td>Enlace de pago de $9,999</td></tr>
@@ -532,6 +533,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <li>Todo lo que depende de la ciudad va por el dato <b>Sucursal</b>: línea, remitente, calendario y asesor.</li>
 <li>Las plantillas de sucursal salen por su mini flujo; las de en línea, directo por su línea.</li>
 <li>Avisos y tareas, siempre al asesor asignado; nunca al administrador.</li>
+<li>Todo pago se registra con el Reporte del asesor, en el momento: así al cliente le llega su comprobante por WhatsApp y queda constancia de cuánto pagó. Un aviso en la sucursal le pide al cliente exigir siempre su comprobante.</li>
 <li>El bot solo llena datos; los flujos deciden y mueven la tarjeta. Al tocar un botón, solo el bot le contesta.</li>
 <li>Para leer un botón se usa una etiqueta «esperando…» y un flujo de respuesta (R), porque la espera de High Level no escucha mensajes de otro flujo.</li>
 <li>Cada cambio se verifica contra la blueprint y no puede romper otro recorrido. No basta con 0 errores: tiene que funcionar en vivo.</li>
@@ -543,13 +545,12 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <h2 class="sec" id="pendientes">Lo que falta, en orden</h2>
 <table>
 <tr><th>#</th><th>Qué</th></tr>
-<tr><td>1</td><td>Prueba de pago real con Mercado Pago ($10)</td></tr>
-<tr><td>2</td><td>Dapta: líneas por sucursal y preguntas nuevas del triaje</td></tr>
-<tr><td>3</td><td>Auditoría final de punta a punta: 7 recorridos con todas sus variantes</td></tr>
-<tr><td>4</td><td>Bot: prueba por escenarios, seguimientos, encender Facebook, Instagram y TikTok</td></tr>
-<tr><td>5</td><td>Pagos: datos bancarios reales, recibo al liquidar, dominio propio, página de gracias, comprobante por medio de pago, asesores por sucursal en el Reporte</td></tr>
-<tr><td>6</td><td>Al final: Google Calendar y Meet, activar usuarios, permisos por sucursal, usuario de Edgar, limpieza de pruebas</td></tr>
-<tr><td>7</td><td>Manual y videos de capacitación</td></tr>
+<tr><td>1</td><td>Dapta: líneas mexicanas por sucursal y triaje nuevo (de dónde nos conoció, si vio el video, por qué confía)</td></tr>
+<tr><td>2</td><td>Auditoría final de punta a punta: 7 recorridos con todas sus variantes, incluida otra plaza</td></tr>
+<tr><td>3</td><td>Recibo por correo al liquidar con cualquier medio de pago, y aviso en sucursal para que el cliente pida siempre su comprobante</td></tr>
+<tr><td>4</td><td>Al final: Google Calendar y Meet, acceso de Edgar, encender Facebook, Instagram y TikTok, limpieza de pruebas</td></tr>
+<tr><td>5</td><td>Manual y videos de capacitación</td></tr>
+<tr><td>—</td><td>Dominio propio myvisago.mx para los pagos, con la transición del sitio</td></tr>
 <tr><td>—</td><td>Fase 2: Legal y Check-in, nutrición, remarketing con testimonios, medición del video</td></tr>
 </table>
 
@@ -557,7 +558,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <h2 class="sec" id="capacitacion">La capacitación del equipo</h2>
 <p class="txt">Cada etapa de esta blueprint, vista desde el asesor, se vuelve un módulo: un <b>manual en PDF</b> y <b>videos tutoriales</b> en la comunidad <b>«MyVisaGo Team»</b> dentro de High Level (Comunidades), con acceso para todos los asesores. A los 8 días, videollamada con Mike para dudas; después, cada 15 días, para retroalimentación de la plataforma.</p>
 
-<footer>MyVisaGo · Blueprint del sistema · actualizada el 27 de noviembre de 2026 · documento interno.</footer>
+<footer>MyVisaGo · Blueprint del sistema · actualizada el 28 de noviembre de 2026 · documento interno.</footer>
 </div>
 </body>
 </html>
