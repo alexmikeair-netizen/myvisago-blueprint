@@ -108,19 +108,19 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <p class="sub">El camino completo del cliente dentro de High Level: qué pasa en cada etapa, qué automatización lo hace, qué mensaje sale y por qué línea, qué botón toca y quién lo atiende, qué datos se guardan y a dónde regresa cada persona cuando reagenda o se sale.</p>
 </header>
 
-<div class="aviso"><strong>Estado al 1 de diciembre de 2026:</strong> la <strong>auditoría final</strong> va a la mitad. Ya quedaron <strong>sellados</strong> (no se tocan sin protocolo) R1, R2, R4, R5, R7, las pasadas de Querétaro y León y la pasada de cierre de Guadalajara, con las fallas H-34 a H-67 corregidas o convertidas en regla de SOP. Al cruzar el árbol completo contra lo probado salieron <strong>22 escenarios sin probar</strong>: van en R6 Expert y en cuatro recorridos nuevos, <strong>R8 en línea</strong>, <strong>R9 otra plaza con variantes</strong>, <strong>R10 silencio y tercera reagenda</strong> y <strong>R11 entrada por redes</strong>. Después: cliente directo en sucursal, Sofía por lada, Google Calendar y Meet y encender las redes.</div>
+<div class="aviso"><strong>Estado al 2 de diciembre de 2026 (noche):</strong> la <strong>auditoría final terminó</strong>. Quedaron <strong>sellados</strong> R1 a R10 y R12 (barrido de botones: <strong>37 de 37</strong> probados en vivo), con las fallas <strong>H-34 a H-90</strong> corregidas o convertidas en regla de SOP. Sofía ya llama por la línea de cada sucursal (Querétaro por la 55, temporal). Solo falta <strong>R11</strong> (entrada por redes), que se prueba antes de producción. Siguen: grabar la capacitación, la sesión con Edgar (3 dic), el dominio de marca (4 dic) y los pasos de producción.</div>
 
 <nav class="ind">
-<a href="#casos">Casos</a><a href="#recorrido">Recorrido</a><a href="#bucles">Bucles</a><a href="#recorridos">Recorridos</a><a href="#avance">Auditoría final</a><a href="#prueba">Plan original</a><a href="#flujos">Flujos</a><a href="#plantillas">Plantillas</a><a href="#reporte">Reporte</a><a href="#fragmentos">Respuestas guardadas</a><a href="#pagos">Pagos</a><a href="#datos">Campos y etiquetas</a><a href="#voz">Agente de voz</a><a href="#expert">Expert y en línea</a><a href="#reglas">Reglas</a><a href="#pendientes">Pendientes</a><a href="#capacitacion">Capacitación</a>
+<a href="simplificada.html" style="border-color:var(--turq);color:var(--turq)">Versión sencilla →</a><a href="#casos">Casos</a><a href="#recorrido">Recorrido</a><a href="#bucles">Bucles</a><a href="#recorridos">Recorridos</a><a href="#avance">Auditoría final</a><a href="#prueba">Plan original</a><a href="#flujos">Flujos</a><a href="#plantillas">Plantillas</a><a href="#reporte">Reporte</a><a href="#fragmentos">Respuestas guardadas</a><a href="#pagos">Pagos</a><a href="#datos">Campos y etiquetas</a><a href="#voz">Agente de voz</a><a href="#expert">Expert y en línea</a><a href="#reglas">Reglas</a><a href="#pendientes">Pendientes</a><a href="#capacitacion">Capacitación</a>
 </nav>
 
 <div class="kpis">
-<div class="kpi"><b>71</b><span>flujos en la cuenta (38 principales, 6 de respuesta, 19 mini flujos y 8 de prueba o respaldo)</span></div>
+<div class="kpi"><b>87</b><span>flujos en la cuenta (54 principales, 6 de respuesta, 19 mini flujos y 8 de prueba o respaldo)</span></div>
 <div class="kpi"><b>23</b><span>plantillas de WhatsApp en uso</span></div>
 <div class="kpi"><b>7</b><span>líneas de WhatsApp (5 sucursales, en línea y general)</span></div>
 <div class="kpi"><b>104</b><span>campos del cliente</span></div>
-<div class="kpi"><b>79</b><span>etiquetas</span></div>
-<div class="kpi"><b>8 / 13</b><span>recorridos sellados en la auditoría final (faltan R6, R8, R9, R10, R11)</span></div>
+<div class="kpi"><b>86</b><span>etiquetas</span></div>
+<div class="kpi"><b>37 / 37</b><span>botones de las plantillas probados en vivo · recorridos R1–R10 y R12 sellados (falta R11)</span></div>
 </div>
 
 <!-- ============ CASOS ============ -->
@@ -272,7 +272,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <tr><td>No compró, reagendó</td><td><span class="cod">C3</span></td><td>Etapa 9</td><td>Reporte</td><td>Tarjeta a Agendó consultoría</td><td class="loop">Etapa 3, sin guía</td><td>R1</td></tr>
 <tr><td>No agendó</td><td><span class="cod">S2</span></td><td>Etapa 3</td><td>«Quiero agendar» (24 h) o «Sí me interesa» (día 7)</td><td>El bot ofrece horarios</td><td class="loop">Etapa 3</td><td>R7</td></tr>
 <tr><td>Más tiempo para pagar</td><td><span class="cod">C2</span></td><td>Etapa 10</td><td>«Necesito más tiempo»</td><td>Tarea; el asesor cambia la fecha y la cobranza reinicia</td><td class="loop">Cobranza</td><td>R1</td></tr>
-<tr><td>Tercera reagenda</td><td>—</td><td>Etapas 5 a 8</td><td>Cualquier cambio</td><td>Pasa a un asesor (tarea); ya no sale la plantilla</td><td>Asesor</td><td>R5</td></tr>
+<tr><td>Tercera reagenda</td><td>—</td><td>Etapas 5 a 8</td><td>Cualquier cambio</td><td>Pasa a un asesor (tarea); ya no sale la plantilla; al cliente le llega «tu asesor te va a contactar» y el bot se calla</td><td>Asesor</td><td>R5 · R10</td></tr>
 <tr><td>No quiere seguir</td><td><span class="cod">S2</span> <span class="cod">B2</span> <span class="cod">C5</span></td><td>3, 5, 6, 8, 9</td><td>«Ahora no», «Ya no me interesa», silencio, segunda falta, perdido</td><td><code>nutricion_larga</code> (la nutrición es fase 2)</td><td class="fin">Fin</td><td>R1 («Ahora no», «Ya no me interesa») · Otra plaza (segunda falta) · R5 (perdido)</td></tr>
 </table>
 <p class="txt"><b>Ciclo de confirmación</b> (según cuántos días faltan al agendar): <b>Completo</b> (3–4 días): llamada 10:00 → 18:00 → 8:00 decide · <b>Recortado</b> (2 días, antes de las 6 PM): 18:00 → 8:00 decide · <b>Mínimo</b> (mañana u hoy): solo el recordatorio del día; nunca se libera. El triaje no se repite al reagendar.</p>
@@ -377,7 +377,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 </div>
 
 <!-- ============ AVANCE AUDITORÍA ============ -->
-<h2 class="sec" id="avance">La auditoría final: cómo va (1 de diciembre)</h2>
+<h2 class="sec" id="avance">La auditoría final: terminada (2 de diciembre)</h2>
 <p class="secsub">Cada recorrido que pasa de punta a punta sin errores queda <b>sellado</b>: lo que usa ya no se cambia para sacar otro recorrido. El 1 de diciembre se cruzó el árbol completo (ramas, 5 paquetes, en línea y canales) contra lo probado; lo que faltaba quedó en R6 y en cuatro recorridos nuevos.</p>
 <table>
 <tr><th>Recorrido</th><th>Qué cubre</th><th>Estado</th></tr>
@@ -389,14 +389,16 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <tr><td>Querétaro y León</td><td>Ciudad en la liga, candado del WhatsApp, no califica</td><td><span class="pill ok">sellado 30 nov</span></td></tr>
 <tr><td><b>R7</b> Sin cita</td><td>D con despedida fija; califica y no agenda</td><td><span class="pill ok">sellado 1 dic</span></td></tr>
 <tr><td>Cierre Guadalajara</td><td>Agenda antes de clasificarse, cobranza que arranca sola, «Ya pagué», liquidación, Trámite con asesor</td><td><span class="pill ok">sellado 1 dic</span></td></tr>
-<tr><td><b>R6</b> Expert</td><td>Pago con enlace antes de la videollamada, expediente, contrata; «en línea» escrito con cita activa</td><td><span class="pill pend">sigue</span></td></tr>
-<tr><td><b>R8</b> En línea, paquete Perdón</td><td>Ciudad sin oficina → Erika → botones del recordatorio en línea → anticipo → abono parcial → liquida → Carta con 120 días → Trámite con Erika, todo por la 7108</td><td><span class="pill pend">nuevo</span></td></tr>
-<tr><td><b>R9</b> Otra plaza con variantes, Renovación</td><td>Sin WhatsApp de las 18:00 tras confirmar en el triaje, «Sí voy» por botón, «Reagendar en oficina», segunda falta, cita a 5 días, liquida en una exhibición, Carta con 15 días</td><td><span class="pill pend">nuevo</span></td></tr>
-<tr><td><b>R10</b> Silencio y tercera reagenda, Visa negada</td><td>Liberación en ciclo completo, mostró interés (no se libera), «Ya no voy» por botón, tercera reagenda → asesor, otro botón del mismo mensaje</td><td><span class="pill pend">nuevo</span></td></tr>
+<tr><td><b>R6</b> Expert</td><td>Pago con enlace antes de la videollamada, expediente, contrata; «en línea» escrito con cita activa</td><td><span class="pill ok">sellado 2 dic</span></td></tr>
+<tr><td><b>R8</b> En línea, paquete Perdón</td><td>Ciudad sin oficina → Erika → botones del recordatorio en línea → anticipo → abono parcial → liquida → Carta con 120 días → Trámite con Erika, todo por la 7108</td><td><span class="pill ok">sellado 2 dic</span></td></tr>
+<tr><td><b>R9</b> Otra plaza con variantes, Renovación</td><td>Sin WhatsApp de las 18:00 tras confirmar en el triaje, «Sí voy» por botón, «Reagendar en oficina», segunda falta, cita a 5 días, liquida en una exhibición, Carta con 15 días</td><td><span class="pill ok">sellado 2 dic</span></td></tr>
+<tr><td><b>R10</b> Silencio y tercera reagenda, Visa negada</td><td>Liberación en ciclo completo, mostró interés (no se libera), «Ya no voy» por botón, tercera reagenda → asesor, otro botón del mismo mensaje</td><td><span class="pill ok">sellado 2 dic</span></td></tr>
+<tr><td><b>R12</b> Barrido de botones</td><td>Cada botón que faltaba, tocado en vivo con el contacto dejado en el punto exacto: último intento del día 7, no asistió en línea, seguimiento sin compra, «Me falta algo», expediente Expert, firma del Aviso</td><td><span class="pill ok">sellado 2 dic · 37/37</span></td></tr>
 <tr><td><b>R11</b> Entrada por redes</td><td>Instagram, Messenger o TikTok → el bot pide WhatsApp → los mensajes salen por WhatsApp</td><td><span class="pill pend">antes de producción</span></td></tr>
-<tr><td>Al final</td><td>Cliente que llega directo a la sucursal (Reporte sin bot) · Sofía por lada con las líneas de José</td><td><span class="pill pend">pendiente</span></td></tr>
+<tr><td>Al final</td><td>Cliente que llega directo a la sucursal (Reporte sin bot) · Sofía por lada (Querétaro por la 55, en línea por Guadalajara)</td><td><span class="pill ok">hecho 2 dic</span></td></tr>
 </table>
-<p class="txt"><b>Paquetes:</b> Premium (primera vez) ya vendido en R1 y Guadalajara · Visa negada → R10 · Renovación → R9 · Perdón → R8 · Expert → R6.</p>
+<p class="txt"><b>Paquetes:</b> los cinco vendidos en prueba: Premium (R1 y Guadalajara) · Visa negada (R10) · Renovación (R9) · Perdón (R8) · Expert (R6).</p>
+<p class="txt"><b>Lo que se arregló en los últimos recorridos:</b> la cancelación por botón ahora cancela la cita <b>activa</b> y no una vieja (Guardián VG·60) · a la tercera reagenda el cliente recibe «tu asesor te va a contactar» y el bot se calla (VG·61) · el bot ya no dice «no puedo cambiarla» al tocar los botones de reagenda · «Ya inicié mi trámite» con Reporte también avisa al asesor · <i>Método de agenda</i> distingue Chat y Landing (VG·62 → VG·59) · la firma del Aviso se registra aunque el cliente siga en otro flujo (VG·11D).</p>
 <p class="txt"><b>Reglas que salieron de la auditoría (sin tocar flujos):</b> el asesor registra el pago el mismo día en que el cliente dice «Ya pagué» · las tareas las cierra el asesor · la cita no se marca «Confirmada» en el calendario tras «Ahí estaré» (la confirmación vive en la tarjeta y la ficha) · el bot puede preguntar «¿te lo aparto?» antes de apartar.</p>
 
 <!-- ============ PRUEBA FINAL ============ -->
@@ -422,8 +424,8 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <p class="txt"><b>Variantes, ya repartidas:</b> respuesta ambigua por llamada (R4) · otro botón del mismo mensaje (R3) · cita a 5 días (Otra plaza) · «en línea» escrito con cita activa (R6) · QR del cartel (R1) · cobro antes de la videollamada (R6) · Trunco que después paga (R1).</p>
 
 <!-- ============ FLUJOS ============ -->
-<h2 class="sec" id="flujos">Las automatizaciones (66)</h2>
-<p class="secsub">Leídas de la cuenta el 27 de noviembre. Todas publicadas, salvo VG·01 (se publica al encender redes) y los respaldos.</p>
+<h2 class="sec" id="flujos">Las automatizaciones (87)</h2>
+<p class="secsub">Leídas de la cuenta el 27 de noviembre; las de la auditoría final (VG·52 a VG·62 y VG·11D) agregadas al 2 de diciembre. Todas publicadas, salvo VG·01 (se publica al encender redes) y los respaldos.</p>
 <h3 class="sub">Principales</h3>
 <table>
 <tr><th>Flujo</th><th>Arranca cuando…</th><th>Qué hace</th></tr>
@@ -438,11 +440,19 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <tr><td class="cod">VG·53 Acuse de botones</td><td>Botón de cobranza, felicitación, seguimiento o expediente de un cliente que ya llegó</td><td>«Recibimos tu respuesta y ya se la pasamos a tu asesor» por la línea de su sucursal</td></tr>
 <tr><td class="cod">VG·54 WhatsApp del bot</td><td>El bot guarda el WhatsApp al apartar</td><td>Lo pone como teléfono; si es distinto, tarea al asesor</td></tr>
 <tr><td class="cod">VG·55 D por despedida</td><td>El bot despide a un D</td><td>Si no tiene clasificación: D y la razón</td></tr>
+<tr><td class="cod">VG·56 Cambio por chat</td><td>El cliente pide cambiar su cita escribiendo</td><td>El bot lo registra; el flujo cancela la cita activa y le manda «Elegir nuevo horario» (no actúa sobre la cita que el bot acaba de apartar)</td></tr>
+<tr><td class="cod">VG·57 Texto libre por confirmar</td><td>Escribe algo con la cita por confirmar (el bot calla)</td><td>Si pide la dirección o la línea, se la contesta; si es otra cosa, «se lo pasamos a tu asesor» y tarea</td></tr>
+<tr><td class="cod">VG·58 Cita recién apartada</td><td>Se aparta una cita</td><td>Marca la cita 10 minutos como recién apartada (candado de VG·56)</td></tr>
+<tr><td class="cod">VG·59 Nombre y método de agenda</td><td>El cliente reserva (landing o bot)</td><td>Nombre de la reserva → <i>Nombre completo</i>; <i>Método de agenda</i> = Chat si reservó el bot, Landing si no</td></tr>
+<tr><td class="cod">VG·60 Guardián de la cita</td><td>Se aparta una cita</td><td>Cuando un botón pide cancelar, cancela <b>esa</b> cita, la activa</td></tr>
+<tr><td class="cod">VG·61 Aviso de paso al asesor</td><td>El caso pasa al asesor (tercera reagenda o pide una persona)</td><td>«Tu asesor te va a contactar personalmente» por la línea de su sucursal; desde ahí el bot calla</td></tr>
+<tr><td class="cod">VG·62 Marca reserva del bot</td><td>Lo activa la reserva del bot</td><td>Marca que la cita la apartó el bot, para VG·59</td></tr>
 <tr><td class="cod">VG·09 Llegada</td><td>Ya llegué, QR, Asistió, Asistencia = Sí, tarjeta en Asistió</td><td>Registro, asistió, aviso con el Reporte, evento a Meta</td></tr>
 <tr><td class="cod">VG·10 No asistió</td><td>No asistió o 6:30 PM</td><td>Cancela la cita perdida, plantilla de no-show, nutrición a la 2.ª · al Expert que ya pagó se le respeta el pago y se le reagenda</td></tr>
 <tr><td class="cod">VG·11A Anticipo</td><td>Estado de pago = Anticipo</td><td>Aviso por correo desde su sucursal</td></tr>
 <tr><td class="cod">VG·11B Liquidación</td><td>Estado de pago = Liquidado</td><td>Aviso (si falta) y Carta compromiso</td></tr>
 <tr><td class="cod">VG·11C Cierre</td><td>Firma de un documento</td><td>Abonando o Liquidado, Ganada, Trámite, felicitación, compra a Meta</td></tr>
+<tr><td class="cod">VG·11D Aviso firmado</td><td>Se firma el Aviso</td><td>Registra la fecha de firma aunque el cliente siga dentro de VG·11C</td></tr>
 <tr><td class="cod">VG·12 Reporte</td><td>Se envía el Reporte</td><td>Espera 1 minuto a VG·43; precio, resultado, pagos, saldo, estado, comprobante · no suma dos veces el mismo abono del día</td></tr>
 <tr><td class="cod">VG·43 Sucursal y asesor</td><td>Se envía el Reporte</td><td>Sucursal y asesor según lo elegido; tarjeta nueva a quien llegó sin cita · si el teléfono no tiene tarjeta, avisa «Revisa el teléfono»</td></tr>
 <tr><td class="cod">VG·44 Trunco que paga</td><td>Liquida</td><td>Si venía de Trunco, le quita las etiquetas y datos de Trunco</td></tr>
@@ -624,7 +634,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <h2 class="sec" id="voz">El agente de voz (Dapta)</h2>
 <table>
 <tr><th>Agente</th><th>Cuándo</th><th>Estado</th></tr>
-<tr><td>1 · Triaje (Sofía)</td><td>5 min después de agendar</td><td><span class="pill ok">probado</span> con línea provisional</td></tr>
+<tr><td>1 · Triaje (Sofía)</td><td>5 min después de agendar</td><td><span class="pill ok">probado</span> por la línea de cada sucursal</td></tr>
 <tr><td>2 · Confirmación</td><td>Dos días antes, 10:00</td><td><span class="pill ok">probado</span></td></tr>
 <tr><td>3 · No asistió</td><td>El mismo día</td><td><span class="pill pausa">después</span></td></tr>
 <tr><td>4 · Llamadas de entrada</td><td>Cuando el cliente llama</td><td><span class="pill pausa">después</span></td></tr>
@@ -640,7 +650,7 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <tr><td>No me llamen</td><td>No se le vuelve a llamar; sigue por WhatsApp</td><td>Sin cambio</td></tr>
 </table>
 <p class="txt">Sofía no vende ni asesora: confirma y mide. Si el agente se apaga, el sistema sigue con los mensajes de WhatsApp.</p>
-<p class="txt"><b>Pendiente con Dapta:</b> las líneas mexicanas por sucursal y las 3 preguntas nuevas del triaje (de dónde nos conoció, si vio el video y qué le pareció, por qué confía en MyVisaGo). Sirven para medir y para anticipar el no-show antes de la llamada de los dos días. También: despedida más humana, presentarse solo como «Sofía» y hacer siempre la pregunta final.</p>
+<p class="txt"><b>Líneas de salida (2 dic):</b> Guadalajara, Morelia, Aguascalientes y León por su lada · <b>Querétaro por la 55</b> (temporal, mientras se libera la 442) · en línea por Guadalajara. Probado: le sonó a Mike desde la 55. <b>Pendiente con José:</b> agente de entrada en las demás líneas (hoy solo la 55), las preguntas nuevas del triaje y apagar el modo de prueba al pasar a producción.</p>
 
 <!-- ============ EXPERT / EN LÍNEA ============ -->
 <h2 class="sec" id="expert">Expert y la atención en línea</h2>
@@ -674,20 +684,19 @@ footer{color:var(--gris);font-size:12px;margin-top:44px;border-top:1px solid var
 <h2 class="sec" id="pendientes">Lo que falta, en orden</h2>
 <table>
 <tr><th>#</th><th>Qué</th></tr>
-<tr><td>1</td><td>Recorridos que faltan: R6 Expert → R8 en línea → R9 otra plaza con variantes → R10 silencio y tercera reagenda → R11 redes (con visto bueno de Mike)</td></tr>
-<tr><td>2</td><td>Botones del recordatorio en línea (se corrigen en R8) · revisar los botones que nunca se tocaron y definir dónde cambia el asesor la fecha de pago · ajustes de Sofía con José</td></tr>
-<tr><td>3</td><td>Reporte para el cliente que llega directo a la sucursal · Sofía por lada con las líneas de José</td></tr>
-<tr><td>4</td><td>Revisión final de reentrada de cada flujo · apagar «PRUEBA · Firma de documento»</td></tr>
-<tr><td>5</td><td>Producción: Google Calendar y Meet, acceso de Edgar, encender Facebook, Instagram y TikTok, quitar el filtro de prueba del bot</td></tr>
-<tr><td>6</td><td>Manual y videos de capacitación (se graban al terminar los recorridos)</td></tr>
+<tr><td>✓</td><td>Recorridos R1–R10 y R12 sellados · 37/37 botones · Sofía por lada · Método de agenda Chat/Landing</td></tr>
+<tr><td>1</td><td>Grabar los módulos de capacitación (guion listo; el de en línea, después de Google Meet)</td></tr>
+<tr><td>2</td><td>3 dic: sesión con Edgar y prueba de punta a punta con él · 4 dic: dominio de marca para calendarios y enlaces</td></tr>
+<tr><td>3</td><td>R11: entrada por Instagram, Messenger y TikTok (con visto bueno de Mike)</td></tr>
+<tr><td>4</td><td>Producción: Google Calendar y Meet · quitar el filtro de prueba del bot y encender redes · apagar «PRUEBA · Firma» y borrar respaldos · reentrada definitiva · Sofía fuera de modo prueba · enlaces reales de Mercado Pago · invitar a los asesores</td></tr>
 <tr><td>—</td><td>Fase 2: Legal y Check-in, nutrición, remarketing con testimonios, medición del video</td></tr>
 </table>
 
 <!-- ============ CAPACITACIÓN ============ -->
 <h2 class="sec" id="capacitacion">La capacitación del equipo</h2>
-<p class="txt">Cada etapa de esta blueprint, vista desde el asesor, se vuelve un módulo: un <b>manual en PDF</b> y <b>videos tutoriales</b> en la comunidad <b>«MyVisaGo Team»</b> dentro de High Level (Comunidades), con acceso para todos los asesores. A los 8 días, videollamada con Mike para dudas; después, cada 15 días, para retroalimentación de la plataforma.</p>
+<p class="txt">Cada etapa de esta blueprint, vista desde el asesor, se vuelve un módulo: un <b>manual en PDF</b> y <b>videos tutoriales</b> en la comunidad <b>«MyVisaGo Team»</b> dentro de High Level (Comunidades), con acceso para todos los asesores. <b>Guion de grabación listo (2 dic):</b> 13 de 14 módulos se pueden grabar ya; el de atención en línea, al conectar Google Meet. A los 8 días, videollamada con Mike para dudas; después, cada 15 días, para retroalimentación de la plataforma.</p>
 
-<footer>MyVisaGo · Blueprint del sistema · actualizada el 1 de diciembre de 2026 · documento interno.</footer>
+<footer>MyVisaGo · Blueprint del sistema · actualizada el 2 de diciembre de 2026 · documento interno.</footer>
 </div>
 </body>
 </html>
