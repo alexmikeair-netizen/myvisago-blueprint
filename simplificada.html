@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MyVisaGo · Cómo funciona el sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#040404;--turq:#00C4BA;--blanco:#FFFFFF;--grafito:#2A2A2A;--gris:#9E9E9E;--suave:#cfeeec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--negro);color:var(--blanco);font-family:Montserrat,Helvetica,Arial,sans-serif;line-height:1.65}
+.wrap{max-width:920px;margin:0 auto;padding:40px 20px 80px}
+.marca{font-size:40px;font-weight:700;color:var(--turq);letter-spacing:-0.5px;margin:0}
+h1{font-size:24px;font-weight:600;margin:6px 0 10px}
+.sub{color:var(--gris);margin:0 0 20px;font-size:15.5px;max-width:760px}
+.aviso{border:1px solid var(--turq);border-radius:12px;padding:12px 16px;margin:0 0 22px;font-size:14.5px;color:var(--suave);background:rgba(0,196,186,.07)}
+nav{position:sticky;top:0;z-index:5;background:rgba(4,4,4,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--grafito);padding:10px 0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:6px}
+nav a{font-size:13px;color:var(--blanco);text-decoration:none;border:1px solid var(--grafito);border-radius:20px;padding:4px 12px}
+nav a:hover{border-color:var(--turq);color:var(--turq)}
+h2{font-size:21px;font-weight:600;margin:50px 0 8px;border-bottom:1px solid var(--grafito);padding-bottom:10px;scroll-margin-top:70px}
+p.intro{color:var(--gris);font-size:14.5px;margin:0 0 16px}
+.frase{font-size:19px;font-weight:500;border-left:4px solid var(--turq);padding:6px 0 6px 16px;margin:0 0 10px}
+.pasos{counter-reset:p;display:grid;gap:12px}
+.paso{display:grid;grid-template-columns:46px 1fr;gap:14px;border:1px solid var(--grafito);border-radius:14px;padding:14px 16px;background:#0b0b0b}
+.paso:before{counter-increment:p;content:counter(p);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--turq);color:var(--negro);font-weight:700;font-size:18px}
+.paso h3{margin:0 0 4px;font-size:16.5px}
+.paso p{margin:0;font-size:14.5px;color:#e6e6e6}
+.quien{display:inline-block;font-size:11.5px;font-weight:600;border-radius:20px;padding:2px 10px;margin:6px 6px 0 0;border:1px solid var(--grafito);color:var(--gris)}
+.quien.sis{border-color:var(--turq);color:var(--turq)}
+.quien.hum{border-color:#ffb871;color:#ffb871}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--grafito);border-radius:14px;padding:14px 16px;background:#0b0b0b}
+.card h3{margin:0 0 6px;font-size:16px;color:var(--turq)}
+.card p{margin:0;font-size:14px;color:#e6e6e6}
+.precio{font-size:22px;font-weight:700;color:var(--blanco);margin:2px 0 6px}
+.si{display:grid;gap:10px}
+.si div{border:1px solid var(--grafito);border-radius:12px;padding:12px 14px;background:#0b0b0b;font-size:14.5px}
+.si b{color:var(--turq)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
+th,td{border-bottom:1px solid var(--grafito);padding:9px 10px;text-align:left;vertical-align:top}
+th{color:var(--gris);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+.ok{color:var(--turq);font-weight:600}
+.pend{color:#ffb871;font-weight:600}
+footer{margin-top:60px;color:var(--gris);font-size:12.5px;border-top:1px solid var(--grafito);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="marca">MyVisaGo</p>
+<h1>Cómo funciona el sistema · versión sencilla</h1>
+<p class="sub">El camino de un cliente desde que nos escribe hasta que liquida su trámite: qué hace el sistema solo, qué le toca al equipo y qué pasa cuando algo cambia en el camino.</p>
+
+<div class="aviso"><strong>Estado al 2 de diciembre de 2026:</strong> el sistema ya se probó de punta a punta en las 5 oficinas y en línea, con los 5 casos y los 37 botones de los mensajes. Falta encender las redes (Facebook, Instagram y TikTok), conectar Google Meet, poner el dominio de MyVisaGo en los enlaces y capacitar al equipo.</div>
+
+<nav>
+<a href="#idea">La idea</a><a href="#camino">El camino del cliente</a><a href="#cambios">Si algo cambia</a><a href="#paquetes">Los paquetes</a><a href="#equipo">Qué hace el equipo</a><a href="#oficinas">Oficinas y líneas</a><a href="#estado">Cómo vamos</a>
+</nav>
+
+<h2 id="idea">La idea en una frase</h2>
+<p class="frase">El sistema atiende, califica, agenda, confirma y da seguimiento solo; el asesor se dedica a la Consultoría migratoria, a cobrar y a cerrar.</p>
+<p class="intro">Todo vive en High Level. Cada cliente tiene su ficha y su tarjeta, y la tarjeta avanza sola por las etapas: nadie la mueve a mano. Es <b>brutalmente honesto</b>: si alguien no es candidato, se le dice antes de cobrarle un peso.</p>
+
+<h2 id="camino">El camino del cliente, paso a paso</h2>
+<div class="pasos">
+<div class="paso"><div><h3>Nos escribe</h3><p>Ve un reel o un anuncio y escribe (por ejemplo, la palabra «CITA») en Facebook, Instagram, TikTok o WhatsApp. Se le atiende en el mismo lugar donde escribió.</p><span class="quien sis">Sistema</span></div></div>
+<div class="paso"><div><h3>El asistente platica con él</h3><p>Le pregunta su ciudad y su caso, y revisa cuatro cosas: si tiene o tuvo visa, a qué edad la sacó, si estuvo de forma irregular en Estados Unidos y si lo deportaron. Con eso sabe qué caso es y si es candidato. Si pide algo ilegal o exige garantía, se le cierra con respeto.</p><span class="quien sis">Asistente de IA</span></div></div>
+<div class="paso"><div><h3>Agenda su Consultoría migratoria</h3><p>Gratis, 30 minutos, en su oficina o en línea. Se le manda la página de su caso con un video, o el asistente le aparta la cita directo en el chat (dentro de los siguientes 4 días). Al apartar le llega por WhatsApp la confirmación con la dirección y una guía de preparación.</p><span class="quien sis">Sistema</span></div></div>
+<div class="paso"><div><h3>Sofía le llama a los 5 minutos</h3><p>Sofía es la asistente de voz. Le marca desde la línea de su ciudad para confirmar y medir qué tan comprometido está. No vende: confirma. Si no contesta, reintenta a los 10 minutos y a la hora.</p><span class="quien sis">Agente de voz</span></div></div>
+<div class="paso"><div><h3>Confirmación y recordatorios</h3><p>Según qué tan lejos esté la cita: llamada de confirmación dos días antes y, si no confirmó, un WhatsApp a las 6 de la tarde con botones (Sí voy · Necesito cambiarla · Ya no voy). Un día antes y el mismo día, recordatorios por WhatsApp. Una hora antes, el asesor recibe la ficha del cliente.</p><span class="quien sis">Sistema</span></div></div>
+<div class="paso"><div><h3>Llega a la oficina</h3><p>Escanea el QR de recepción o toca «Ya llegué». Al cliente le contestamos «ya le avisamos a tu asesor» y el asesor recibe el aviso con el botón para abrir su Reporte. En línea, la asesora marca la asistencia.</p><span class="quien sis">Sistema</span> <span class="quien hum">Asesor</span></div></div>
+<div class="paso"><div><h3>La Consultoría migratoria</h3><p>El asesor ya llega sabiendo su caso, su dolor y su objeción. Escucha más de lo que habla y <b>receta un paquete</b>, no presenta menú. Al terminar llena el <b>Reporte</b> frente al cliente: qué pasó, cuánto pagó y cómo.</p><span class="quien hum">Asesor</span></div></div>
+<div class="paso"><div><h3>Pago y firma</h3><p>El pago va <b>antes</b> de la firma. Al cliente le llega su comprobante por WhatsApp. Si dejó anticipo, firma el Aviso de privacidad (el contrato); cuando liquida, firma la Carta compromiso con su promesa de días. Firma en la tablet de la oficina o desde su celular.</p><span class="quien hum">Asesor</span> <span class="quien sis">Sistema</span></div></div>
+<div class="paso"><div><h3>Cobranza, si dejó anticipo</h3><p>El día que se comprometió a pagar le llega un recordatorio con botones (Ya pagué · Voy a pasar a pagar · Necesito más tiempo). Cada respuesta le deja una tarea al asesor. Si pasan 30 días sin pagar, el caso queda como trunco, pero si después liquida, se recupera solo.</p><span class="quien sis">Sistema</span> <span class="quien hum">Asesor</span></div></div>
+<div class="paso"><div><h3>Liquida: es cliente</h3><p>El cierre real es la <b>liquidación</b>. Le llega una felicitación, su recibo a su correo, y su caso pasa al equipo de trámite con el asesor de su oficina.</p><span class="quien sis">Sistema</span></div></div>
+</div>
+
+<h2 id="cambios">Si algo cambia en el camino</h2>
+<p class="intro">Nadie se pierde: cada persona regresa al punto que le corresponde, sin que nadie tenga que acordarse.</p>
+<div class="si">
+<div><b>No agendó.</b> Al día siguiente le llega un mensaje para retomar su cita y, a los 7 días, un último intento. Si no quiere, queda en seguimiento largo.</div>
+<div><b>Quiere cambiar su cita.</b> Toca «Necesito cambiarla» o lo escribe: se cancela su cita y el asistente le aparta otra. A la <b>tercera vez</b>, el asistente se calla, al cliente le avisamos que su asesor lo va a contactar y al asesor le llega la tarea de llamarle.</div>
+<div><b>Ya no va.</b> Se cancela su cita y se le deja la puerta abierta con un botón para agendar otra fecha.</div>
+<div><b>Nunca confirmó.</b> Un día antes se libera su horario para otra persona y se le ofrece otra cita. Se libera el horario; no se castiga a la persona.</div>
+<div><b>No llegó.</b> Esa misma tarde se le ofrece reagendar en su oficina o pasarse a en línea. A la segunda falta queda en seguimiento largo.</div>
+<div><b>Vino y no compró.</b> A las 3 horas le preguntamos cómo va (Ya inicié mi trámite · Lo estoy pensando · Tengo una duda) y el asesor recibe lo que conteste.</div>
+<div><b>Ya es cliente y escribe.</b> El asistente ya no le contesta: le avisamos que su asesor lo atiende y al asesor le llega la tarea.</div>
+</div>
+
+<h2 id="paquetes">Los paquetes (el asesor receta uno)</h2>
+<div class="grid">
+<div class="card"><h3>Renovación Express</h3><div class="precio">$999</div><p>Visa vigente o vencida hace 10 meses o menos, sacada de adulto. Solo biométricos, sin entrevista. Promesa: <b>15 días</b>.</p></div>
+<div class="card"><h3>Premium AXIS 360°</h3><div class="precio">$4,999</div><p>Primera vez, visa negada sin antecedentes, vencida hace más de 10 meses o sacada siendo menor. Promesa: <b>120 días hábiles</b>.</p></div>
+<div class="card"><h3>Perdón AXIS Waiver</h3><div class="precio">$9,999</div><p>Estuvo de forma irregular, lo deportaron, trabajó allá o mintió en un trámite. Incluye el perdón con abogado. Promesa: <b>120 días hábiles</b>.</p></div>
+<div class="card"><h3>MyVisaGo Expert</h3><div class="precio">$1,500</div><p>Todo lo que no es visa de turista (trabajo, estudios, inversión, residencia). El diagnóstico se paga por adelantado y se toma a cuenta si contrata; el trámite se cotiza.</p></div>
+</div>
+<p class="intro" style="margin-top:12px">Los días se cuentan desde que se refleja el pago de derechos consulares ($185 USD, del gobierno, aparte). No se devuelven honorarios. Sin intereses ni meses: precio normal.</p>
+
+<h2 id="equipo">Qué hace el equipo y qué hace el sistema</h2>
+<table>
+<tr><th>El sistema, solo</th><th>El asesor</th></tr>
+<tr><td>Contesta, califica y agenda</td><td>Da la Consultoría migratoria (30 min)</td></tr>
+<tr><td>Confirma con llamada y WhatsApp, recuerda y libera horarios</td><td>Cobra y verifica el pago antes de la firma</td></tr>
+<tr><td>Avisa al asesor cuando llega su cliente y le manda la ficha</td><td>Llena el Reporte al terminar, frente al cliente</td></tr>
+<tr><td>Manda comprobantes, documentos para firmar y recordatorios de pago</td><td>Atiende sus tareas y su campana cada día</td></tr>
+<tr><td>Mueve la tarjeta de cada cliente por sus etapas</td><td>Llama a quien pidió una persona o cambió tres veces su cita</td></tr>
+</table>
+<p class="intro">Para el equipo hay un curso con videos por etapa en la comunidad «MyVisaGo Team» de High Level.</p>
+
+<h2 id="oficinas">Oficinas y líneas</h2>
+<p class="intro">Cada oficina tiene su línea de WhatsApp, su calendario y sus asesores; todo lo que recibe un cliente sale por la línea de su oficina.</p>
+<table>
+<tr><th>Oficina</th><th>Atiende</th></tr>
+<tr><td>Guadalajara</td><td>Su oficina</td></tr>
+<tr><td>Morelia</td><td>Su oficina</td></tr>
+<tr><td>Aguascalientes</td><td>Su oficina</td></tr>
+<tr><td>León</td><td>Su oficina</td></tr>
+<tr><td>Querétaro</td><td>Su oficina</td></tr>
+<tr><td>En línea</td><td>Todo el país y quien no puede ir a una oficina, por videollamada (Erika). Todos los paquetes.</td></tr>
+</table>
+
+<h2 id="estado">Cómo vamos</h2>
+<table>
+<tr><th>Qué</th><th>Estado</th></tr>
+<tr><td>Recorridos de prueba de punta a punta (5 oficinas, en línea, los 5 casos)</td><td class="ok">Terminados</td></tr>
+<tr><td>Botones de los mensajes de WhatsApp (37)</td><td class="ok">Todos probados</td></tr>
+<tr><td>Llamadas de Sofía desde la línea de cada ciudad (Querétaro, por ahora, desde otra línea)</td><td class="ok">Listas</td></tr>
+<tr><td>Videos de capacitación del equipo</td><td class="pend">Se graban ya</td></tr>
+<tr><td>Dominio de MyVisaGo en calendarios y enlaces</td><td class="pend">4 de diciembre</td></tr>
+<tr><td>Videollamadas con Google Meet</td><td class="pend">Antes de producción</td></tr>
+<tr><td>Encender Facebook, Instagram y TikTok</td><td class="pend">Antes de producción</td></tr>
+</table>
+
+<footer>MyVisaGo · Cómo funciona el sistema · versión sencilla · 2 de diciembre de 2026 · documento interno.</footer>
+</div>
+</body>
+</html>
